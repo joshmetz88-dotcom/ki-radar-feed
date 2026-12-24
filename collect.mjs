@@ -22,7 +22,10 @@ function detectMarkets(body){
   for(const clause of sentence.split(/\s*(?:\bbut\b|\baber\b|\bwhereas\b|\bjedoch\b)\s*/i)){
    if(!/\b(available|unavailable|availability|roll(?:ing|ed|s)? out|launch(?:ing|ed|es)?|access|expanding to|live in|verfügbar|freigeschaltet|can now use|can use|now supports|startet|Zugang|ausgerollt)\b/i.test(clause))continue
    if(!/\b(in|across|to|within|from|for|except|excluding|outside|für|außer|außerhalb)\b/i.test(clause))continue
-   const restricted=/\b(not|except|excluding|outside|unavailable|nicht|excluded|without|no longer|außer|außerhalb)\b/i.test(clause)
+   const regionalExclusion=/\b(?:except(?: for)?|excluding|outside(?: of)?|not in|unavailable in|außer|außerhalb|nicht in)\s+(?:the |der )?(?:Germany|Deutschland|EU|Europe|European Union|European Economic Area|EWR|EEA|Europa|USA|US|United States)\b/i.test(clause)
+   const unavailable=/\b(?:not (?:currently )?available|unavailable|no longer available|nicht (?:mehr )?verfügbar)\b/i.test(clause)
+   const restricted=regionalExclusion||unavailable
+   if(!restricted&&/\b(?:not|except|excluding|outside|nicht|excluded|without|no longer|außer|außerhalb)\b/i.test(clause)&&!/\b(?:rolling out|available|launching|live) (?:gradually |now )?in (?:the )?(?:US|USA|United States|Europe|Germany)\b/i.test(clause))continue
    const found=targets.filter(([,re])=>re.test(clause))
    if(restricted&&found.length!==1)continue
    for(const [code] of found)record(code,restricted?-1:1)
@@ -36,6 +39,10 @@ function signature(d){
 }
 function collectorTests(){
  const assertions=[
+   detectMarkets('Movie search is rolling out gradually in the United States on Free and when you are not signed in.').US===1,
+   detectMarkets('Live event search is rolling out gradually in the United States for paid users, excluding Teams and Business.').US===1,
+   detectMarkets('Now available outside the European Economic Area.').EU===-1,
+   !detectMarkets('Not yet available in the USA.').US,
    linkStatus(403)==='unknown'&&linkStatus(404)==='missing'&&linkStatus(200)==='ok',
    detectMarkets('Jetzt in Deutschland verfügbar.').DE===1,
    !detectMarkets('Not yet available in Germany.').DE,
