@@ -11,10 +11,10 @@ const sourcesList = [
   ['Anthropic News','https://www.anthropic.com/news'],
   ['Google Blog','https://blog.google/rss/','https://blog.google/innovation-and-ai/'],
   ['ChatGPT Updates','https://help.openai.com/en/articles/6825453-chatgpt-release-notes'],
-  ['Perplexity','https://www.perplexity.ai/changelog'],
+  ['Perplexity API','https://docs.perplexity.ai/docs/resources/changelog.md','https://docs.perplexity.ai/docs/resources/changelog'],
   ['DeepSeek','https://api-docs.deepseek.com/updates/']
 ]
-const official = [['openai.com','help.openai.com','www.openai.com'],['www.anthropic.com','anthropic.com'],['blog.google'],['mistral.ai','www.mistral.ai'],['api-docs.deepseek.com'],['www.perplexity.ai','perplexity.ai']]
+const official = [['openai.com','help.openai.com','www.openai.com'],['www.anthropic.com','anthropic.com'],['blog.google'],['mistral.ai','www.mistral.ai'],['api-docs.deepseek.com'],['www.perplexity.ai','perplexity.ai','docs.perplexity.ai']]
 function allowed(i,link){
   try{
     const u=new URL(link)
@@ -59,7 +59,9 @@ export function parse(s,i){
  const brand=[0,1,2,0,5,4][i-5],base=sourcesList[i][1],list=[]
  s=s.slice(0,4800000).replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
  function add(title,link,dt){
-   const t=Date.parse(dt)
+   // Calendar dates from changelogs must not shift to yesterday outside UTC.
+   const dayOnly=/^(?:[A-Za-z]+ \d{1,2}, \d{4}|\d{1,2}\/\d{1,2}\/\d{4})$/.test(dt)
+   const t=Date.parse(dayOnly?dt+' 00:00:00 UTC':dt)
    if(!Number.isFinite(t)||!title||!link)return
    let url;try{url=new URL(link,base)}catch{return}
    if(url.searchParams.has('utm_source'))url.search=''
@@ -80,10 +82,19 @@ export function parse(s,i){
      else if(no==='2'&&dt&&title&&!/helpful|related|feedback/i.test(title))add(title,base+'#:~:text='+encodeURIComponent(title),dt)
    }
  }else if(i===10){
-   for(let block of s.split(/<h[23]\b/i).slice(1)){
-     const dt=clean(block.split(/<\/h[23]>/i)[0]).match(/\d{4}-\d\d-\d\d/)?.[0]
-     let h=clean(block.split(/<\/h[23]>/i)[1]?.split(/<\/(?:p|li|h4)>/i)[0])
+   for(let block of s.split(/<h2\b[^>]*>/i).slice(1)){
+     const dt=clean(block.split(/<\/h2>/i)[0]).match(/\d{4}-\d\d-\d\d/)?.[0]
+     const headline=block.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1]||block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]
+     const h=clean(headline).replace(/\u200b|&#8203;/g,'').trim()
      if(dt&&h)add(h,base+'#:~:text='+dt,dt)
+   }
+ }else if(i===9 && s.includes('**')){
+   const pattern=/^\*\*([A-Za-z]+ \d{4})\*\*\s+^\*\*([^\r\n]+?)\*\*\s+([^\r\n]+)/gm
+   for(const [,month,title,body] of s.matchAll(pattern)){
+     const dt=body.match(/^(?:As of|On|Starting|Effective) ([A-Za-z]+ \d{1,2}, \d{4})/)?.[1]
+     if(!dt||dt.replace(/ \d{1,2},/,'')!==month)continue
+     const h=title.replace(/\x60/g,'').trim()
+     add(h,sourcesList[i][2]+'#:~:text='+encodeURIComponent(h),dt)
    }
  }else{
    const re=/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi
@@ -99,7 +110,7 @@ export function parse(s,i){
        if(m)dt=m[3].padStart(4,'20')+'-'+m[1]+'-'+m[2]
      }else if(!dt&&/\/news\/|\/claude-/.test(link)) dt=clean(before).match(datesUS)?.[0]
      const title=clean(html.match(/<h[1-5]\b[^>]*>([\s\S]*?)<\/h[1-5]>/i)?.[1]||html).replace(dt||'','').replace(/^(Announcements|Product|Research|Policy|Science|Safeguards)\s*/,'').replace(/See changes$/i,'').trim()
-     if(dt&&title.length>5)add(title,link,dt)
+     if(dt&&title.length>5&&!/^(Security|Partnerships|Company|Products|Business|Society|Economics|Research|Policy|Science)$/i.test(title))add(title.replace(/&#x27;/gi,"'"),link,dt)
    }
  }
  return list.sort((a,b)=>b[1].localeCompare(a[1])).slice(0,24)
@@ -109,17 +120,26 @@ const file='archive.json'
 const old=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{rows:[],lastOK:{}}
 if(!Array.isArray(old.rows)||!old.rows.every(safe))throw Error('Invalid archive')
 const lastOK={...old.lastOK}
-const all=new Map(old.rows.map(row=>[row[6],row]))
+const isArticle=row=>!/^https:\/\/www\.anthropic\.com\/news\/(security|partnerships)\/?$/.test(row[6])
+const all=new Map(old.rows.filter(isArticle).map(row=>[row[6],row]))
+let prices=Array.isArray(old.prices)?old.prices.filter(priceOK):[]
 const now=Date.now()
 const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
  try{
-   if(i===4)return 0
    const response=await fetch(i<4?url.replace('/latest','?per_page=50'):url,{signal:AbortSignal.timeout(22000),headers:{'User-Agent':'KI-Radar-Feed/1.0'}})
    if(!response.ok)throw Error('HTTP '+response.status)
+   if(i===4){
+     const parsed=parsePrices(await response.json())
+     if(parsed.length<3)throw Error('No matching prices')
+     prices=parsed
+     lastOK[i]=now
+     console.log(name,prices.length)
+     return prices.length
+   }
    const rows=i<4?(await response.json()).flatMap(item=>releaseRecord(item,i)):parse(await response.text(),i)
    if(!rows.length)throw Error('No matching items')
    for(const d of rows){
-     if(!safe(d))continue
+     if(!safe(d)||!isArticle(d)||d[1]<'2026-09-01')continue
      if(i<4)d[4]='Stabile Version von '+products[i]+'. Die Änderungen stehen in den verlinkten Versionshinweisen.'
      all.set(d[6],d)
    }
@@ -130,5 +150,5 @@ const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
 }))
 if(!results.some(Boolean))throw Error('No valid feeds. Previous archive unchanged.')
 const rows=[...all.values()].sort((a,b)=>b[1].localeCompare(a[1])||a[6].localeCompare(b[6]))
-writeFileSync(file,JSON.stringify({version:1,ts:now,lastOK,rows},null,1)+'\n')
+writeFileSync(file,JSON.stringify({version:1,ts:now,lastOK,rows,prices})+'\n')
 console.log(rows.length,'items in archive')
