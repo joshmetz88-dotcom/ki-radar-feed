@@ -1,4 +1,5 @@
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
 // Public endpoints only. No account data, search queries or credentials are sent.
 const repos = ['openai/codex','anthropics/claude-code','google-gemini/gemini-cli','mistralai/mistral-vibe']
 const products = ['Codex','Claude Code','Gemini CLI','Mistral Vibe']
@@ -141,6 +142,8 @@ const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
    for(const d of rows){
      if(!safe(d)||!isArticle(d)||d[1]<'2026-09-01')continue
      if(i<4)d[4]='Stabile Version von '+products[i]+'. Die Änderungen stehen in den verlinkten Versionshinweisen.'
+     if(d[2]==='Sonstiges'&&/\bAPI\b|\bSDK\b/i.test(d[3]))d[2]='Entwicklung'
+     if(d[2]==='Sonstiges'&&/deepseek|sonnet|inference|context window/i.test(d[3]))d[2]='Modelle'
      all.set(d[6],d)
    }
    lastOK[i]=now
@@ -150,5 +153,43 @@ const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
 }))
 if(!results.some(Boolean))throw Error('No valid feeds. Previous archive unchanged.')
 const rows=[...all.values()].sort((a,b)=>b[1].localeCompare(a[1])||a[6].localeCompare(b[6]))
-writeFileSync(file,JSON.stringify({version:1,ts:now,lastOK,rows,prices})+'\n')
+// Translate only public headlines. The isolated process cannot read the checkout or GitHub credentials.
+// OPUS-MT en-de by Helsinki-NLP (CC BY 4.0), ONNX version by Xenova.
+// https://huggingface.co/Helsinki-NLP/opus-mt-en-de · https://creativecommons.org/licenses/by/4.0/
+async function translatePublicTitles(){
+ const {pipeline,env}=await import('@huggingface/transformers')
+ env.allowLocalModels=false
+ env.cacheDir='/tmp/mt'
+ const mt=await pipeline('translation','Xenova/opus-mt-en-de',{dtype:'q8',device:'cpu'})
+ let input=''
+ for await(const part of process.stdin)input+=part
+ for(const title of JSON.parse(input)){
+   const [r]=await mt(title,{max_new_tokens:88,num_beams:2})
+   console.log(JSON.stringify(r.translation_text))
+ }
+ await mt.dispose()
+}
+const oldDe=new Map((old.de||[]).filter(pair=>Array.isArray(pair)&&pair.length===2))
+const titles=[...new Set(rows.filter(d=>!d[6].startsWith('https://github.com/')).map(d=>d[3]))]
+const todo=titles.filter(t=>!oldDe.has(t)).slice(0,100)
+if(process.env.GITHUB_ACTIONS==='true'&&todo.length){
+ try{
+   const output=execFileSync('docker',['run','--rm','-i','--cap-drop=ALL','--security-opt=no-new-privileges',
+    '--user=node','--workdir=/tmp','--memory=3g','--pids-limit=256','node:22-bookworm-slim',
+    'sh','-c','npm install --ignore-scripts --no-audit --no-fund --no-save @huggingface/transformers@3.8.1 >&2 && exec node --input-type=module -e "$1"','mt',
+    'await ('+translatePublicTitles.toString()+')()'],
+    {input:JSON.stringify(todo),timeout:135000,encoding:'utf8',stdio:['pipe','pipe','inherit']})
+   const translated=output.trim().split('\n').map(line=>JSON.parse(line))
+   if(translated.length!==todo.length)throw Error('Missing responses')
+   translated.forEach((v,i)=>{
+     if(typeof v!=='string'||!v.trim()||v.length>300)return
+     const numbers=s=>(s.match(/\d/g)||[]).sort().join('')
+     const valid=numbers(v)===numbers(todo[i])&&!/(.{6,})\1\1/i.test(v)&&!/[<>]/.test(v)
+     oldDe.set(todo[i],valid?v.trim():'')
+   })
+   console.log('Translated titles:',translated.length)
+ }catch{console.warn('Translation unavailable. Keeping original headlines.')}
+}
+const de=titles.filter(t=>oldDe.has(t)).map(t=>[t,oldDe.get(t)])
+writeFileSync(file,JSON.stringify({version:1,ts:now,lastOK,rows,prices,de})+'\n')
 console.log(rows.length,'items in archive')
