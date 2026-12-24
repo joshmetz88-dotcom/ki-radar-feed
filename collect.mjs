@@ -169,7 +169,108 @@ async function translatePublicTitles(){
  }
  await mt.dispose()
 }
+const checkedTitles={
+  "DeepSeek V4.1 Flash 1214 has a 1,048,576-token context window": "DeepSeek V4.1 Flash 1214 verarbeitet bis zu 1.048.576 Token im Kontextfenster",
+  "flex service tier on Google Gemini models": "Perplexity bietet die Tarifstufe „Flex“ für Gemini-Modelle an",
+  "Higher token limits for DeepSeek V4.1 Flash and GLM 5.3 Flash": "Höhere Tokenlimits für DeepSeek V4.1 Flash und GLM 5.3 Flash",
+  "Image and video search endpoints": "Perplexity erweitert seine API um Bild- und Videosuche",
+  "Orchestrator API: thinking.display accepts updates on /messages": "Die Orchestrator API akzeptiert „updates“ für thinking.display unter /messages",
+  "Seedance 2.6 on the Orchestrator API": "Seedance 2.6 ist über die Orchestrator API verfügbar",
+  "Add sound to your projects in ChatGPT and Codex": "ChatGPT und Codex können Projekte mit Ton ergänzen",
+  "Animating worlds": "OpenAI über die Animation virtueller Welten",
+  "A Sonnet for Another Machine": "Ein Sonett für eine andere Maschine",
+  "GM is building its new in-car OnStar assistant with Google Cloud and Gemini": "General Motors entwickelt seinen OnStar-Assistenten mit Google Cloud und Gemini",
+  "How we got Gemini back to the frontier": "Wie Google Gemini wieder an die Spitze bringen wollte",
+  "Bringing real-time security oversight to AI agents": "Die Sicherheit von KI-Agenten in Echtzeit überwachen",
+  "Agent API: medium effort uses medium@2026-11-11.0 again": "Die Agent API nutzt bei mittlerem Denkaufwand wieder medium@2026-11-11.0",
+  "Your dot can follow along in meetings": "Ein Dot kann Besprechungen mitverfolgen",
+  "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra": "ChatGPT für die Finanzbranche erhält GPT-6.3 Astra",
+  "An update on OpenAI’s approach to safety cases": "Wie OpenAI die Sicherheit seiner Modelle begründet",
+  "Opening an OpenAI Office in Canada": "OpenAI eröffnet ein Büro in Kanada",
+  "Claude Opus 5.6 and Claude Sonnet 5.6 on the Agent API and Orchestrator API": "Claude Opus 5.6 und Sonnet 5.6 sind über die Agent API und die Orchestrator API verfügbar",
+  "Hebbia gets the right answer in 40% fewer steps with GPT-6.3": "Laut OpenAI findet Hebbia mit GPT-6.3 die richtige Antwort in 40 % weniger Schritten",
+  "GPT-Ada helps physicists make progress on decades-old problems": "GPT-Ada hilft bei seit Jahrzehnten offenen Fragen der Physik",
+  "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak": "OpenAI stellt GPT-6.2 Cyber und weitere Modelle für Daybreak vor",
+  "The next generation of game development": "Wie sich die Entwicklung von Spielen verändert",
+  "Introducing OpenAI Voyager": "OpenAI stellt Voyager vor",
+  "Introducing Claude Opus 5.6 and Claude Sonnet 5.6": "Anthropic stellt Claude Opus 5.6 und Claude Sonnet 5.6 vor",
+  "Piloting a speed limit on AI self-improvement": "Anthropic erprobt ein Tempolimit für die Selbstverbesserung von KI",
+  "Updating Claude’s constitution": "Anthropic überarbeitet die Grundsätze von Claude",
+  "Introducing Gemini Helium": "Google stellt Gemini Helium vor",
+  "Gemini Helium on the Agent API and Orchestrator API": "Gemini Helium ist in der Agent API und der Orchestrator API verfügbar",
+  "Orchestrator API: none turns off reasoning on DeepSeek V4.1 Flash": "Die Orchestrator API kann den Denkmodus bei DeepSeek V4.1 Flash mit „none“ abschalten",
+  "Live 1.2, video, and screen sharing in ChatGPT Voice": "ChatGPT Voice erhält Live 1.2, Video und Bildschirmfreigabe",
+  "How a small wealth firm puts ChatGPT, Codex, and dots to work": "Wie eine kleine Vermögensverwaltung ChatGPT, Codex und Dots einsetzt",
+  "Qodo reviews code 1.5x as fast with 50% fewer tokens": "Qodo berichtet von 1,5-fachem Tempo bei Codeprüfungen mit 50 % weniger Token",
+  "From better models to faster inference with Etched": "Wie Etched die Ausführung von KI-Modellen beschleunigen soll",
+  "How we built Intelligent UI in ChatGPT": "Wie OpenAI die intelligente Bedienoberfläche von ChatGPT entwickelt hat",
+  "Staying in the loop: Measuring human oversight of agent-mediated AI research": "Wie sich menschliche Aufsicht bei der KI-Forschung mit Agenten messen lässt",
+  "Introducing GPT-Live-1.2 with full-duplex video": "OpenAI stellt GPT-Live-1.2 für Video in beide Richtungen vor",
+  "Market beyond your means": "Marketing mit begrenzten Mitteln",
+  "Expanding our safeguards on AI research": "Anthropic erweitert die Schutzmaßnahmen für die KI-Forschung",
+  "Use Reminders, Contacts, Home and Alarms on iPhone": "Erinnerungen, Kontakte, Home und Wecker auf dem iPhone nutzen",
+  "Your dot on Apple Watch": "Der persönliche Dot kommt auf die Apple Watch",
+  "PerfectTed is making AI everyone’s advantage": "Wie PerfectTed KI im gesamten Team einsetzt",
+  "Global post-election report": "Weltweiter Bericht nach den Wahlen",
+  "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1": "Natürlichere Gespräche mit Gemini Live 1 und Gemini Live Duplex 1",
+  "Make learning more engaging with Immersive Audio Overviews in Gemini Notebook.": "Gemini Notebook bietet Audioüberblicke zum Lernen",
+  "Decisions requests in the Batch API": "Die Batch API verarbeitet jetzt auch Anfragen an Decisions",
+  "List prices for DeepSeek V4.1 Flash and GLM 5.3 Flash on the Orchestrator API": "Listenpreise für DeepSeek V4.1 Flash und GLM 5.3 Flash in der Orchestrator API",
+  "Orchestrator API: default output limit for perplexity/ models is 32,000 tokens": "Perplexity setzt die Standardgrenze für Ausgaben eigener Modelle auf 32.000 Token",
+  "Perplexity Hydra 1 Flash on the Agent API and Orchestrator API": "Perplexity Hydra 1 Flash ist in der Agent API und der Orchestrator API verfügbar",
+  "How Brex is testing Daybreak to speed up security reviews": "Brex testet Daybreak für schnellere Sicherheitsprüfungen",
+  "How Deutsche Telekom turns conversation into connection": "Wie die Deutsche Telekom Gespräche mit KI unterstützt",
+  "Advancing the Model Hardware Standard with Arm": "Anthropic entwickelt mit Arm den Model Hardware Standard weiter",
+  "Guardian 1 Decider on the Decisions API": "Die Decisions API unterstützt Guardian 1 Decider",
+  "Email your dot on ChatGPT Plus": "ChatGPT Plus ermöglicht E-Mails an den eigenen Dot",
+  "Updated voices in Read Aloud": "Neue Stimmen für die Vorlesefunktion",
+  "Dynamic Weird Machine Programming": "Dynamische Programmierung von „Weird Machines“",
+  "AI use is accelerating. So is the gap between companies.": "Die KI-Nutzung nimmt zu und die Unterschiede zwischen Unternehmen wachsen",
+  "The judgement bubble": "Die Urteilsblase",
+  "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine": "Anthropic geht gegen die missbräuchliche Nutzung von Claude zur Rekrutierung für Russlands Krieg in der Ukraine vor",
+  "principles for embedding independent evaluators in frontier AI companies": "Grundsätze für unabhängige Prüfer in führenden KI-Unternehmen",
+  "DeepSeek-V4.1-Flash-1214 Update": "DeepSeek aktualisiert V4.1 Flash auf die Version 1214",
+  "DeepSeek V4.1 Flash 1214 on the Orchestrator API": "DeepSeek V4.1 Flash 1214 ist über die Orchestrator API verfügbar",
+  "Orchestrator API: image and video generation": "Die Orchestrator API erzeugt Bilder und Videos",
+  "Chat and Work are now in one place": "Chat und Work sind jetzt an einem Ort zu finden",
+  "Skydive in ChatGPT for Mac": "Skydive in ChatGPT für den Mac",
+  "Advanced and Standard Voice retired in ChatGPT": "ChatGPT stellt die bisherigen Sprachmodi Advanced und Standard ein",
+  "Analyze uploaded audio with GPT-6.3 Astra": "GPT-6.3 Astra analysiert hochgeladene Audiodateien",
+  "Analyze uploaded videos with GPT-6.3 Astra": "GPT-6.3 Astra analysiert hochgeladene Videos",
+  "GPT-6.3 Astra in ChatGPT": "GPT-6.3 Astra kommt zu ChatGPT",
+  "Shop your ChatGPT Images Designs and Merchandise": "Produkte mit eigenen ChatGPT-Bildern bestellen",
+  "Updating the alignment and AI R&D risk assessments from our August Risk Report": "Anthropic aktualisiert die Risikobewertung zur Ausrichtung und Entwicklung von KI",
+  "Connect your lab results and find healthcare appointments in ChatGPT": "Laborergebnisse verknüpfen und Arzttermine in ChatGPT finden",
+  "Email your dot": "E-Mails an den eigenen Dot senden",
+  "Real Estate Agent in ChatGPT": "Ein Immobilienagent in ChatGPT",
+  "Joint statement from Anthropic and OpenAI on recent advances in cryptography": "Anthropic und OpenAI äußern sich zu Fortschritten in der Kryptografie",
+  "Composer predictions for ChatGPT Pro": "ChatGPT Pro erhält Eingabevorschläge im Textfeld",
+  "Edit plugins directly in ChatGPT": "Plugins direkt in ChatGPT bearbeiten",
+  "Tax Checkup in ChatGPT": "ChatGPT führt Tax Checkup ein",
+  "An updated ChatGPT mobile experience": "ChatGPT überarbeitet die mobile Bedienung",
+  "Dots are now available on Plus in supported regions and on Pro in the EEA, UK, and Switzerland": "Dots für Plus in unterstützten Regionen und für Pro im EWR, in Großbritannien und der Schweiz",
+  "Sign in to websites with 1Password in ChatGPT Work and dots": "Anmeldung auf Websites mit 1Password in ChatGPT Work und mit Dots",
+  "Updated Salesforce workflows in ChatGPT (beta)": "Überarbeitete Salesforce-Abläufe in der ChatGPT-Beta",
+  "Joint statement on transition to post-quantum cryptography": "Gemeinsame Erklärung zum Wechsel auf Post-Quanten-Kryptografie",
+  "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement": "Anthropic meldet den Abschluss des Börsengangs und der parallelen Privatplatzierung",
+  "Anthropic prices initial public offering": "Anthropic legt den Ausgabepreis für den Börsengang fest",
+  "Releasing the full suite of application APIs": "DeepSeek veröffentlicht alle Anwendungsschnittstellen",
+  "Anthropic launches roadshow for proposed initial public offering": "Anthropic beginnt die Präsentationen für den geplanten Börsengang",
+  "Introducing Claude Fable 5.2 and Claude Mythos 5.2": "Anthropic stellt Claude Fable 5.2 und Claude Mythos 5.2 vor",
+  "AI for Science expands to foundations and research institutions": "AI for Science öffnet sich für Stiftungen und Forschungseinrichtungen",
+  "Expanding our partnership with GSA to bring Claude to all levels of government": "Anthropic erweitert die Zusammenarbeit mit der US-Behörde GSA",
+  "Anthropic files S-1 with the SEC for proposed initial public offering": "Anthropic reicht den Antrag für einen Börsengang bei der US-Börsenaufsicht ein",
+  "Donating Agent Skills to the Agentic AI Foundation": "Anthropic übergibt Agent Skills an die Agentic AI Foundation",
+  "Open call for guest investigators in the life sciences": "Gastforschende für die Lebenswissenschaften gesucht",
+  "Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust": "Der Physiker Christopher Stubbs tritt dem Long-Term Benefit Trust von Anthropic bei",
+  "Investing in the public benefit": "Investitionen für das Gemeinwohl",
+  "Opening up the in-house search API": "DeepSeek öffnet die eigene Suchschnittstelle",
+  "An update on independent evaluators": "Neues zur unabhängigen Prüfung von KI-Modellen",
+  "Preparing for the 2026 US midterms": "Vorbereitung auf die US-Zwischenwahlen 2026",
+  "DeepSeek-V4.1-Flash Release": "DeepSeek veröffentlicht V4.1 Flash"
+}
 const oldDe=new Map((old.de||[]).filter(pair=>Array.isArray(pair)&&pair.length===2))
+for(const [title,de] of Object.entries(checkedTitles))oldDe.set(title,de)
 const titles=[...new Set(rows.filter(d=>!d[6].startsWith('https://github.com/')).map(d=>d[3]))]
 const todo=titles.filter(t=>!oldDe.has(t)).slice(0,100)
 if(process.env.GITHUB_ACTIONS==='true'&&todo.length){
@@ -183,8 +284,10 @@ if(process.env.GITHUB_ACTIONS==='true'&&todo.length){
    if(translated.length!==todo.length)throw Error('Missing responses')
    translated.forEach((v,i)=>{
      if(typeof v!=='string'||!v.trim()||v.length>300)return
-     const numbers=s=>(s.match(/\d/g)||[]).sort().join('')
-     const valid=numbers(v)===numbers(todo[i])&&!/(.{6,})\1\1/i.test(v)&&!/[<>]/.test(v)
+     const numbers=s=>(s.match(/\d+(?:[.,]\d+)*/g)||[]).sort().join('|')
+     const brands=todo[i].match(/\b(?:OpenAI|ChatGPT|Claude|Gemini|DeepSeek|Mistral|Perplexity|Codex|Sonnet|Opus|Dots?|Astra|Google|Anthropic|NotebookLM|Skydive|Orchestrator|1Password)\b/gi)||[]
+     const valid=numbers(v)===numbers(todo[i])&&brands.every(b=>v.toLowerCase().includes(b.toLowerCase()))
+       &&!/(.{6,})\1\1/i.test(v)&&!/[<>]/.test(v)
      oldDe.set(todo[i],valid?v.trim():'')
    })
    console.log('Translated titles:',translated.length)
