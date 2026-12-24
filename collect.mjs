@@ -1,29 +1,34 @@
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
+const documentation=["https://openai.com/business/plugins/canva/","https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt","https://openai.com/business/plugins/notion/","https://openai.com/business/plugins/google-drive/","https://openai.com/business/plugins/slack/","https://openai.com/business/plugins/microsoft-outlook-calendar/","https://openai.com/business/plugins/figma/","https://openai.com/business/plugins/gmail/","https://openai.com/business/plugins/dropbox/","https://openai.com/business/plugins/microsoft-teams/","https://openai.com/business/plugins/asana/","https://openai.com/business/plugins/linear/","https://openai.com/business/plugins/box/","https://openai.com/business/plugins/adobe/","https://help.openai.com/en/articles/20001530-getting-started-with-your-dot","https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt","https://support.claude.com/de/articles/13345190-erste-schritte-mit-claude-cowork","https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/","https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started","https://help.make.com/create-your-first-ai-agent","https://docs.replit.com/features/agent/overview","https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions","https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents","https://help.zapier.com/hc/en-us/articles/24393442652557-Build-an-agent-in-Zapier-Agents","https://learn.chatgpt.com/docs/developer-commands?surface=app","https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt","https://artificialanalysis.ai/methodology/intelligence-benchmarking","https://artificialanalysis.ai/models/gpt-6-3-astra","https://artificialanalysis.ai/models/claude-opus-5-6","https://artificialanalysis.ai/models/gemini-4-neon","https://artificialanalysis.ai/models/claude-sonnet-5-6","https://artificialanalysis.ai/models/gpt-6-2-sol","https://artificialanalysis.ai/models/gpt-6-luna","https://artificialanalysis.ai/models/gpt-6-1-terra","https://artificialanalysis.ai/models/grok-4-7","https://artificialanalysis.ai/models/claude-haiku-5-5","https://artificialanalysis.ai/models/gemini-4-carbon","https://artificialanalysis.ai/models/mistral-5-0-flash","https://artificialanalysis.ai/models/deepseek-v4-1-flash","https://help.openai.com/en/articles/20001256-plugins-in-chatgpt","https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers","https://developers.google.com/machine-learning/crash-course/llm/transformers","https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent","https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them","https://openai.com/index/why-language-models-hallucinate/","https://www.anthropic.com/engineering/building-effective-agents","https://arxiv.org/abs/2311.02462","https://help.openai.com/en/articles/11487775-apps-in-chatgpt","https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt","https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt","https://docs.ollama.com/quickstart","https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Generative_KI-Modelle.pdf?__blob=publicationFile&v=7","https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu","https://doi.org/10.1093/mind/LIX.236.433","https://ai.dartmouth.edu/founding-and-future-ai","https://www.ibm.com/history/deep-blue","https://papers.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html","https://deepmind.google/research/breakthroughs/alphago/","https://arxiv.org/abs/1706.03762","https://openai.com/index/chatgpt/","https://openai.com/index/introducing-chatgpt-agent/","https://openai.com/index/meet-skydive/","https://www.adobe.com/de/products/firefly/plans.html","https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq","https://chatgpt.com/pricing/","https://runwayml.com/pricing","https://elevenlabs.io/pricing","https://github.com/OHF-Voice/piper1-gpl","https://azure.microsoft.com/en-us/pricing/details/speech/","https://github.com/features/copilot/plans","https://code.visualstudio.com/","https://www.perplexity.ai/hub","https://www.zotero.org/","https://elicit.com/pricing","https://www.semanticscholar.org/faq","https://gamma.app/pricing","https://www.libreoffice.org/discover/impress/","https://www.canva.com/de_de/praesentationen/","https://www.descript.com/pricing","https://www.audacityteam.org/","https://suno.com/pricing","https://plugins.audacityteam.org/ai-plugins/ai-plugins","https://www.make.com/en/pricing","https://docs.n8n.io/hosting/community-edition-features/","https://help.openai.com/en/articles/9125172-the-chatgpt-home-page","https://help.openai.com/de-de/articles/7730893-data-controls-in-chatgpt","https://help.openai.com/de-de/articles/20001708-analyze-uploaded-videos-with-video-understanding","https://epoch.ai/benchmarks/use-this-data","https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows","https://help.openai.com/en/articles/6825453-chatgpt-release-notes","https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex","https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects","https://support.claude.com/en/articles/10684626-enable-and-use-web-search","https://support.google.com/gemini/answer/15719111?hl=de","https://support.google.com/gemini/answer/17094296?hl=de","https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/","https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/","https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/","https://www.anthropic.com/news/updating-claudes-constitution","https://www.anthropic.com/claude-fable-and-mythos-5-2","https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation","https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/","https://blog.google/intl/de-de/produkte/suchen-entdecken/skills-starten-in-gemini/","https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/","https://www.anthropic.com/institute/econ-scenarios","https://mistral.ai/news/mistral-5/","https://api-docs.deepseek.com/updates/","https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office","https://github.com/openai/codex/releases/tag/rust-v0.180.0","https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.9","https://github.com/anthropics/claude-code/releases/tag/v2.1.357","https://www.perplexity.ai/changelog/multiplayer-teammates-gpt-6-3-astra-and-security-teammates","https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension","https://www.perplexity.ai/changelog/teammates-fully-local-computer-on-mac-and-voice-mode","https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls","https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol","https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace","https://help.openai.com/en/articles/20001743-analyze-uploaded-audio-with-audio-understanding","https://openai.com/de-DE/business/plugins/presentations/","https://openai.com/business/plugins/spreadsheets/","https://agentskills.io/what-are-skills","https://www.ibm.com/think/topics/artificial-superintelligence"]
 // Public metadata only. Never execute code from a feed, archive or deployment.
 function firstSentence(body){
- const cleanText=body.slice(0,1250).replace(/[\x60*#]/g,'').replace(/\s+/g,' ').trim()
- const s=cleanText.split(/(?<=[.!?])\s+(?=[A-Z])/)[0].replace(/\s+by @.*$/,'').trim()
- if(!s||s.length<28||s.length>240||s.split(' ').length>33||/https?:|@|[<>{}]|^\W|^subscribe|^learn more/i.test(s))return ''
- return s
+ const cleanText=body.slice(0,1900).replace(/[\x60*#]/g,'').replace(/\s+/g,' ').trim()
+ const parts=cleanText.split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0,5)
+ for(let part of parts){
+  const s=part.replace(/^[-•\s]+/,'').replace(/\s+by @.*$/,'').trim()
+  if(!s||s.length<22||s.length>240||s.split(' ').length>36||/https?:|@|[<>{}]|^\W|^subscribe|^learn more|^read more|^follow us|^watch now|^sign up|^click here|^this video|^new video|^published by|^welcome to|^a new version|^Eine neue Version|\brm\s+-/i.test(s))continue
+  return s
+ }
+ return ''
 }
 function detectMarkets(body){
  const markets={}
- for(const sentence of body.slice(0,2500).replace(/U\.S\.(?:A\.)?/g,'USA').split(/[.!?\n;]/)){
-  if(!/\b(available|availability|roll(?:ing|ed)? out|launch(?:ing|ed)?|access|expanding to|live in|verfügbar)\b/i.test(sentence))continue
-  if(/\b(will|soon|later|coming|plan|future|next|previewed|may|until|not yet|expected|before|could|wird|bald)\b/i.test(sentence))continue
-  const restricted=/\b(not|except|excluding|outside|unavailable|nicht|excluded|without|no longer)\b/i.test(sentence)
-  const names=[['DE',/\b(Germany|Deutschland)\b/i],['EU',/\b(Europe|European Union|European Economic Area|EEA|EU|EWR|Europa)\b/i],['US',/\b(USA|US|United States)\b/]]
-  const found=names.filter(([,re])=>re.test(sentence))
-  // Do not infer the status of an individual country from a wider region.
-  if(restricted&&found.length!==1)continue
-  for(const [code] of found){
-   if(!/\b(in|across|to|within|from|for|except|excluding|outside)\b/i.test(sentence))continue
-   const value=restricted?-1:1
-   markets[code]=code in markets&&markets[code]!==value?0:value
+ const targets=[['DE',/\b(Germany|Deutschland|German market)\b/i],['EU',/\b(Europe|European Union|European Economic Area|EEA|EU|EWR|Europa)\b/i],['US',/\b(?:USA|US|United States)\b/]]
+ const record=(key,val)=>{markets[key]=key in markets&&markets[key]!==val?0:val}
+ const text=body.slice(0,3500).replace(/U\.S\.(?:A\.)?/g,'USA').replace(/E\.U\./g,'EU')
+ for(const sentence of text.split(/[.!?\n;]/)){
+  if(/\b(will|soon|later|coming|plan to|future|next|previewed|may|until|not yet|expected|before|could|wird|bald|demnächst|geplant|ab dem)\b/i.test(sentence))continue
+  for(const clause of sentence.split(/\s*(?:\bbut\b|\baber\b|\bwhereas\b|\bjedoch\b)\s*/i)){
+   if(!/\b(available|unavailable|availability|roll(?:ing|ed|s)? out|launch(?:ing|ed|es)?|access|expanding to|live in|verfügbar|freigeschaltet|can now use|can use|now supports|startet|Zugang|ausgerollt)\b/i.test(clause))continue
+   if(!/\b(in|across|to|within|from|for|except|excluding|outside|für|außer|außerhalb)\b/i.test(clause))continue
+   const restricted=/\b(not|except|excluding|outside|unavailable|nicht|excluded|without|no longer|außer|außerhalb)\b/i.test(clause)
+   const found=targets.filter(([,re])=>re.test(clause))
+   if(restricted&&found.length!==1)continue
+   for(const [code] of found)record(code,restricted?-1:1)
   }
  }
- return markets
+ return Object.fromEntries(Object.entries(markets).filter(([,v])=>v))
 }
 function signature(d){
  const h=d[3].normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim()
@@ -31,6 +36,15 @@ function signature(d){
 }
 function collectorTests(){
  const assertions=[
+   linkStatus(403)==='unknown'&&linkStatus(404)==='missing'&&linkStatus(200)==='ok',
+   detectMarkets('Jetzt in Deutschland verfügbar.').DE===1,
+   !detectMarkets('Not yet available in Germany.').DE,
+   !detectMarkets('Available in Germany. Not available in Germany.').DE,
+   detectMarkets('Users in the U.S. can now use it.').US===1,
+   detectMarkets('Available in Europe but not available in the US.').US===-1,
+   !detectMarkets('Our new office is in Germany.').DE,
+   firstSentence('Subscribe now. This feature adds precise subtitles to video clips.').startsWith('This feature'),
+
    parse('<item><title>A &amp; B</title><link>https://openai.com/test</link><pubDate>2026-09-10</pubDate></item>',5)[0]?.[3]==='A & B',
    !allowed(0,'https://openai.com.example.com/a'),
    !allowed(1,'https://www.youtube.com/redirect?x=1'),
@@ -98,6 +112,54 @@ async function readBenchmark(previous,ts){
  }catch(e){console.warn('Epoch AI unavailable',e.message.slice(0,60));return previous||null}
 }
 
+
+// Rotate through public references. A redirect or a blocked bot is not a broken link.
+function targetLinks(rows){
+ const targets=new Set(documentation)
+ for(const row of rows){
+   if(!safe(row))continue
+   const u=new URL(row[6])
+   if(!u.search||u.hostname==='www.youtube.com')targets.add(u.href.split('#')[0])
+ }
+ return [...targets].filter(url=>url.length<480)
+}
+function linkStatus(code){
+ return code===404||code===410?'missing':code>=200&&code<300?'ok':code>=300&&code<400?'redirect':'unknown'
+}
+async function inspectLinks(rows,previous,ts){
+ const list=targetLinks(rows)
+ const state=new Map((Array.isArray(previous?.state)?previous.state:[]).filter(r=>Array.isArray(r)&&list.includes(r[0])&&Number.isSafeInteger(r[1])&&r[1]<=ts).map(r=>[r[0],r]))
+ const checkedAt=url=>state.get(url)?.[1]||0
+ const pending=list.filter(u=>ts-checkedAt(u)>(state.get(u)?.[3]===1?5*3600000:6*86400000)).sort((a,b)=>(state.get(b)?.[3]===1)-(state.get(a)?.[3]===1)||checkedAt(a)-checkedAt(b))
+ const hosts=new Map(),batch=[]
+ for(const url of pending){
+  const host=new URL(url).hostname
+  if((hosts.get(host)||0)>=6)continue
+  hosts.set(host,(hosts.get(host)||0)+1);batch.push(url)
+  if(batch.length>=22)break
+ }
+ async function inspect(url){
+  let code=0
+  try{
+   const options={redirect:'manual',headers:{'User-Agent':'KI-Radar-Feed/1.1 (public reference check)'}}
+   let r=await fetch(url,{...options,method:'HEAD',signal:AbortSignal.timeout(4000)})
+   if([404,405,410].includes(r.status)){
+    r=await fetch(url,{...options,method:'GET',signal:AbortSignal.timeout(4500)})
+    await r.body?.cancel()
+   }
+   code=r.status
+  }catch{}
+  const missed=linkStatus(code)==='missing'?1+Math.min(1,Number(state.get(url)?.[3])||0):0
+  state.set(url,[url,ts,code,missed])
+ }
+ for(let i=0;i<batch.length;i+=5)await Promise.all(batch.slice(i,i+5).map(inspect))
+ const recent=[...state.values()].filter(r=>ts-r[1]<7*86400000)
+ const failures=recent.filter(r=>r[3]>=2)
+ const unknown=recent.filter(r=>linkStatus(r[2])==='unknown'||r[3]===1).length
+ const redirected=recent.filter(r=>linkStatus(r[2])==='redirect').length
+ if(failures.length)console.warn('::warning::Repeated missing links. Check the link report in archive.json.')
+ return {total:list.length,checked:recent.length,failed:failures.length,unknown,redirected,state:[...state.values()]}
+}
 // Public endpoints only. No account data, search queries or credentials are sent.
 const repos = ['openai/codex','anthropics/claude-code','google-gemini/gemini-cli','mistralai/mistral-vibe']
 const products = ['Codex','Claude Code','Gemini CLI','Mistral Vibe']
@@ -221,7 +283,7 @@ export function parse(s,i,lead=()=>{}){
      if(dt&&title.length>5&&!/^(Security|Partnerships|Company|Products|Business|Society|Economics|Research|Policy|Science)$/i.test(title))add(title.replace(/&#x27;/gi,"'"),link,dt,txt.replace(title,'').replace(dt,''))
    }
  }
- return list.sort((a,b)=>b[1].localeCompare(a[1])).slice(0,24)
+ return list.sort((a,b)=>b[1].localeCompare(a[1])).slice(0,i===8?60:24)
 }
 
 const file='archive.json'
@@ -233,14 +295,15 @@ const all=new Map(old.rows.filter(isArticle).map(row=>[row[6],row]))
 let prices=Array.isArray(old.prices)?old.prices.filter(priceOK):[]
 const now=Date.now()
 const tests=collectorTests()
+const linksCheck=process.env.GITHUB_ACTIONS==='true'?inspectLinks(old.rows,old.health?.links,now):null
 const siteCheck=checkDashboard(),benchmarkCheck=readBenchmark(old.benchmark,now)
 const facts=new Map((old.briefs||[]).map(b=>[b[0],b]))
 const leads=new Map()
 function readLead(d,body){
- const markets=detectMarkets(d[3]+'. '+body)
+ const markets=d[2]==='YouTube'||d[6].includes('github.com/')?{}:detectMarkets(d[3]+'. '+body)
  const lead=firstSentence(body)
  if(lead&&lead!==d[3])leads.set(d[6],lead)
- if(Object.keys(markets).length||!facts.has(d[6]))facts.set(d[6],[d[6],facts.get(d[6])?.[1]||'',markets])
+ facts.set(d[6],[d[6],facts.get(d[6])?.[1]||'',markets])
 }
 const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
  try{
@@ -421,9 +484,12 @@ for(const [url,lead] of leads){
  if(result&&result!==lead)facts.get(url)[1]=result
 }
 const briefs=rows.map(d=>facts.get(d[6])).filter(b=>b&&(b[1]||Object.keys(b[2]).length))
-const health={tests,site:await siteCheck,missing:results.flatMap((n,i)=>n?[]:[i])}
+const health={tests,site:await siteCheck,links:await linksCheck,missing:results.flatMap((n,i)=>n?[]:[i])}
 const benchmark=await benchmarkCheck
+health.outages=health.missing.filter(n=>old.health?.missing?.includes(n))
+health.warning=!health.site||health.outages.length>0||health.links?.failed>0||!benchmark||now-benchmark.ts>86400000
+if(health.warning)console.warn('::warning::Review availability, repeated source failures or invalid links under Quellen & Datenstand.')
 if(!health.site||health.missing.length||benchmark?.ts!==now)console.warn('::warning::Some sources need attention. See status in archive.')
-console.log('Health',JSON.stringify(health),'Briefs',briefs.length)
+console.log('Health',JSON.stringify({...health,links:health.links?.checked}),'Briefs',briefs.length)
 writeFileSync(file,JSON.stringify({version:1,ts:now,lastOK,rows,prices,de,briefs,health,benchmark})+'\n')
 console.log(rows.length,'items in archive')
