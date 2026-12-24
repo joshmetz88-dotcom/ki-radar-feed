@@ -1,0 +1,1744 @@
+{
+ "version": 1,
+ "ts": 1798109409822,
+ "lastOK": {
+  "0": 1798109409822,
+  "1": 1798109409822,
+  "2": 1798109409822,
+  "3": 1798109409822,
+  "5": 1798109409822,
+  "6": 1798109409822,
+  "7": 1798109409822,
+  "8": 1798109409822
+ },
+ "rows": [
+  [
+   1,
+   "2026-12-24",
+   "Entwicklung",
+   "Claude Code · v2.1.358",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.358"
+  ],
+  [
+   1,
+   "2026-12-23",
+   "Entwicklung",
+   "Claude Code · v2.1.357",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.357"
+  ],
+  [
+   3,
+   "2026-12-23",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.9",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.9"
+  ],
+  [
+   0,
+   "2026-12-23",
+   "Entwicklung",
+   "Codex · v0.180.0",
+   "Stabile Version von Codex. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+  ],
+  [
+   0,
+   "2026-12-23",
+   "Entwicklung",
+   "Add sound to your projects in ChatGPT and Codex",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Add%20sound%20to%20your%20projects%20in%20ChatGPT%20and%20Codex"
+  ],
+  [
+   0,
+   "2026-12-23",
+   "Sonstiges",
+   "Animating worlds",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/animating-worlds"
+  ],
+  [
+   0,
+   "2026-12-23",
+   "Sonstiges",
+   "A Sonnet for Another Machine",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/surprising-agent-behavior-in-eim1"
+  ],
+  [
+   2,
+   "2026-12-22",
+   "Modelle",
+   "GM is building its new in-car OnStar assistant with Google Cloud and Gemini",
+   "Originalmeldung von Google. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"
+  ],
+  [
+   2,
+   "2026-12-22",
+   "Modelle",
+   "How we got Gemini back to the frontier",
+   "Originalmeldung von Google. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+  ],
+  [
+   2,
+   "2026-12-22",
+   "Agents",
+   "Bringing real-time security oversight to AI agents",
+   "Originalmeldung von Google. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
+  ],
+  [
+   1,
+   "2026-12-22",
+   "Entwicklung",
+   "Claude Code · v2.1.355",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.355"
+  ],
+  [
+   1,
+   "2026-12-22",
+   "Entwicklung",
+   "Claude Code · v2.1.356",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.356"
+  ],
+  [
+   3,
+   "2026-12-22",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.8",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.8"
+  ],
+  [
+   0,
+   "2026-12-22",
+   "Sonstiges",
+   "Your dot can follow along in meetings",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Your%20dot%20can%20follow%20along%20in%20meetings"
+  ],
+  [
+   0,
+   "2026-12-22",
+   "Modelle",
+   "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/chatgpt-financial-services-updates"
+  ],
+  [
+   0,
+   "2026-12-22",
+   "Sonstiges",
+   "An update on OpenAI’s approach to safety cases",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/openai-safety-cases-update"
+  ],
+  [
+   0,
+   "2026-12-22",
+   "Sonstiges",
+   "Opening an OpenAI Office in Canada",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/opening-an-openai-office-in-canada"
+  ],
+  [
+   1,
+   "2026-12-21",
+   "Entwicklung",
+   "Claude Code · v2.1.354",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+  ],
+  [
+   0,
+   "2026-12-21",
+   "Modelle",
+   "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
+  ],
+  [
+   0,
+   "2026-12-21",
+   "Modelle",
+   "GPT-Ada helps physicists make progress on decades-old problems",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/gpt-ada-physics"
+  ],
+  [
+   0,
+   "2026-12-21",
+   "Modelle",
+   "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/introducing-gpt-6-2-cyber"
+  ],
+  [
+   0,
+   "2026-12-21",
+   "Sonstiges",
+   "The next generation of game development",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/next-generation-game-development"
+  ],
+  [
+   0,
+   "2026-12-21",
+   "Sonstiges",
+   "Introducing OpenAI Voyager",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/voyager"
+  ],
+  [
+   1,
+   "2026-12-21",
+   "Modelle",
+   "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  ],
+  [
+   1,
+   "2026-12-21",
+   "Sonstiges",
+   "Piloting a speed limit on AI self-improvement",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/piloting-a-speed-limit"
+  ],
+  [
+   1,
+   "2026-12-21",
+   "Modelle",
+   "Updating Claude’s constitution",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/updating-claudes-constitution"
+  ],
+  [
+   2,
+   "2026-12-18",
+   "Modelle",
+   "Introducing Gemini Helium",
+   "Originalmeldung von Google. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  ],
+  [
+   1,
+   "2026-12-18",
+   "Entwicklung",
+   "Claude Code · v2.1.353",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+  ],
+  [
+   3,
+   "2026-12-18",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.5",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.5"
+  ],
+  [
+   3,
+   "2026-12-18",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.6",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.6"
+  ],
+  [
+   3,
+   "2026-12-18",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.7",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.7"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Video",
+   "Live 1.2, video, and screen sharing in ChatGPT Voice",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Live%201.2%2C%20video%2C%20and%20screen%20sharing%20in%20ChatGPT%20Voice"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Entwicklung",
+   "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/business/customer-stories/abundance-wealth-counselors"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Entwicklung",
+   "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/business/customer-stories/qodo"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Modelle",
+   "From better models to faster inference with Etched",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/faster-inference-with-etched"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Modelle",
+   "How we built Intelligent UI in ChatGPT",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/how-we-built-intelligent-ui"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Agents",
+   "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/human-oversight-of-ai-research"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Video",
+   "Introducing GPT-Live-1.2 with full-duplex video",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/introducing-gpt-live-1-2"
+  ],
+  [
+   0,
+   "2026-12-18",
+   "Sonstiges",
+   "Market beyond your means",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/market-beyond-your-means"
+  ],
+  [
+   1,
+   "2026-12-18",
+   "Forschung",
+   "Expanding our safeguards on AI research",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  ],
+  [
+   1,
+   "2026-12-17",
+   "Entwicklung",
+   "Claude Code · v2.1.352",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+  ],
+  [
+   2,
+   "2026-12-17",
+   "Entwicklung",
+   "Gemini CLI · v0.74.1",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1"
+  ],
+  [
+   0,
+   "2026-12-17",
+   "Entwicklung",
+   "Codex · v0.179.0",
+   "Stabile Version von Codex. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+  ],
+  [
+   0,
+   "2026-12-17",
+   "Sonstiges",
+   "Use Reminders, Contacts, Home and Alarms on iPhone",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Use%20Reminders%2C%20Contacts%2C%20Home%20and%20Alarms%20on%20iPhone"
+  ],
+  [
+   0,
+   "2026-12-17",
+   "Sonstiges",
+   "Your dot on Apple Watch",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Your%20dot%20on%20Apple%20Watch"
+  ],
+  [
+   0,
+   "2026-12-17",
+   "Sonstiges",
+   "PerfectTed is making AI everyone’s advantage",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/business/customer-stories/perfectted"
+  ],
+  [
+   0,
+   "2026-12-17",
+   "Sonstiges",
+   "Global post-election report",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/global-post-election-report"
+  ],
+  [
+   2,
+   "2026-12-16",
+   "Modelle",
+   "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "Originalmeldung von Google. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  ],
+  [
+   2,
+   "2026-12-16",
+   "Audio",
+   "Make learning more engaging with Immersive Audio Overviews in Gemini Notebook.",
+   "Originalmeldung von Google. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+  ],
+  [
+   1,
+   "2026-12-16",
+   "Entwicklung",
+   "Claude Code · v2.1.349",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+  ],
+  [
+   1,
+   "2026-12-16",
+   "Entwicklung",
+   "Claude Code · v2.1.350",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.350"
+  ],
+  [
+   1,
+   "2026-12-16",
+   "Entwicklung",
+   "Claude Code · v2.1.351",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.351"
+  ],
+  [
+   0,
+   "2026-12-16",
+   "Sonstiges",
+   "How Brex is testing Daybreak to speed up security reviews",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
+  ],
+  [
+   0,
+   "2026-12-16",
+   "Sonstiges",
+   "How Deutsche Telekom turns conversation into connection",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
+  ],
+  [
+   1,
+   "2026-12-16",
+   "Modelle",
+   "Advancing the Model Hardware Standard with Arm",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/model-hardware-standard-arm"
+  ],
+  [
+   1,
+   "2026-12-15",
+   "Entwicklung",
+   "Claude Code · v2.1.348",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+  ],
+  [
+   2,
+   "2026-12-15",
+   "Entwicklung",
+   "Gemini CLI · v0.74.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0"
+  ],
+  [
+   3,
+   "2026-12-15",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.4",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.4"
+  ],
+  [
+   0,
+   "2026-12-15",
+   "Entwicklung",
+   "Codex · v0.178.0",
+   "Stabile Version von Codex. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+  ],
+  [
+   0,
+   "2026-12-15",
+   "Modelle",
+   "Email your dot on ChatGPT Plus",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Email%20your%20dot%20on%20ChatGPT%20Plus"
+  ],
+  [
+   0,
+   "2026-12-15",
+   "Audio",
+   "Updated voices in Read Aloud",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Updated%20voices%20in%20Read%20Aloud"
+  ],
+  [
+   0,
+   "2026-12-15",
+   "Sonstiges",
+   "Dynamic Weird Machine Programming",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/dynamic-weird-machine-programming"
+  ],
+  [
+   0,
+   "2026-12-15",
+   "Sonstiges",
+   "AI use is accelerating. So is the gap between companies.",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/enterprise-ai-in-2027"
+  ],
+  [
+   0,
+   "2026-12-15",
+   "Sonstiges",
+   "The judgement bubble",
+   "Originalmeldung von OpenAI. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://openai.com/index/the-judgement-bubble"
+  ],
+  [
+   1,
+   "2026-12-15",
+   "Modelle",
+   "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+  ],
+  [
+   1,
+   "2026-12-15",
+   "Sonstiges",
+   "principles for embedding independent evaluators in frontier AI companies",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+  ],
+  [
+   1,
+   "2026-12-15",
+   "Sonstiges",
+   "Security",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/security"
+  ],
+  [
+   1,
+   "2026-12-14",
+   "Entwicklung",
+   "Claude Code · v2.1.347",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+  ],
+  [
+   0,
+   "2026-12-14",
+   "Sonstiges",
+   "Chat and Work are now in one place",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Chat%20and%20Work%20are%20now%20in%20one%20place"
+  ],
+  [
+   0,
+   "2026-12-14",
+   "Modelle",
+   "Skydive in ChatGPT for Mac",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Skydive%20in%20ChatGPT%20for%20Mac"
+  ],
+  [
+   1,
+   "2026-12-11",
+   "Entwicklung",
+   "Claude Code · v2.1.346",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+  ],
+  [
+   3,
+   "2026-12-11",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.3",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.3"
+  ],
+  [
+   0,
+   "2026-12-11",
+   "Audio",
+   "Advanced and Standard Voice retired in ChatGPT",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Advanced%20and%20Standard%20Voice%20retired%20in%20ChatGPT"
+  ],
+  [
+   0,
+   "2026-12-11",
+   "Audio",
+   "Analyze uploaded audio with GPT-6.3 Astra",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Analyze%20uploaded%20audio%20with%20GPT-6.3%20Astra"
+  ],
+  [
+   0,
+   "2026-12-11",
+   "Video",
+   "Analyze uploaded videos with GPT-6.3 Astra",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Analyze%20uploaded%20videos%20with%20GPT-6.3%20Astra"
+  ],
+  [
+   0,
+   "2026-12-11",
+   "Modelle",
+   "GPT-6.3 Astra in ChatGPT",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=GPT-6.3%20Astra%20in%20ChatGPT"
+  ],
+  [
+   1,
+   "2026-12-10",
+   "Entwicklung",
+   "Claude Code · v2.1.345",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+  ],
+  [
+   0,
+   "2026-12-10",
+   "Bild",
+   "Shop your ChatGPT Images Designs and Merchandise",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Shop%20your%20ChatGPT%20Images%20Designs%20and%20Merchandise"
+  ],
+  [
+   1,
+   "2026-12-10",
+   "Sonstiges",
+   "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/risk-report-updates"
+  ],
+  [
+   1,
+   "2026-12-09",
+   "Entwicklung",
+   "Claude Code · v2.1.341",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+  ],
+  [
+   3,
+   "2026-12-09",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.2",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.2"
+  ],
+  [
+   0,
+   "2026-12-09",
+   "Modelle",
+   "Connect your lab results and find healthcare appointments in ChatGPT",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Connect%20your%20lab%20results%20and%20find%20healthcare%20appointments%20in%20ChatGPT"
+  ],
+  [
+   1,
+   "2026-12-08",
+   "Entwicklung",
+   "Claude Code · v2.1.340",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+  ],
+  [
+   2,
+   "2026-12-08",
+   "Entwicklung",
+   "Gemini CLI · v0.73.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0"
+  ],
+  [
+   0,
+   "2026-12-08",
+   "Sonstiges",
+   "Email your dot",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Email%20your%20dot"
+  ],
+  [
+   0,
+   "2026-12-08",
+   "Agents",
+   "Real Estate Agent in ChatGPT",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Real%20Estate%20Agent%20in%20ChatGPT"
+  ],
+  [
+   1,
+   "2026-12-07",
+   "Entwicklung",
+   "Claude Code · v2.1.339",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+  ],
+  [
+   2,
+   "2026-12-07",
+   "Entwicklung",
+   "Gemini CLI · v0.72.1",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1"
+  ],
+  [
+   1,
+   "2026-12-05",
+   "Sonstiges",
+   "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/joint-statement-cryptography"
+  ],
+  [
+   1,
+   "2026-12-04",
+   "Entwicklung",
+   "Claude Code · v2.1.337",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+  ],
+  [
+   0,
+   "2026-12-04",
+   "Modelle",
+   "Composer predictions for ChatGPT Pro",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Composer%20predictions%20for%20ChatGPT%20Pro"
+  ],
+  [
+   1,
+   "2026-12-03",
+   "Entwicklung",
+   "Claude Code · v2.1.335",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+  ],
+  [
+   1,
+   "2026-12-03",
+   "Entwicklung",
+   "Claude Code · v2.1.336",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+  ],
+  [
+   3,
+   "2026-12-03",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.1"
+  ],
+  [
+   0,
+   "2026-12-03",
+   "Plugins",
+   "Edit plugins directly in ChatGPT",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Edit%20plugins%20directly%20in%20ChatGPT"
+  ],
+  [
+   0,
+   "2026-12-03",
+   "Modelle",
+   "Tax Checkup in ChatGPT",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Tax%20Checkup%20in%20ChatGPT"
+  ],
+  [
+   2,
+   "2026-12-02",
+   "Entwicklung",
+   "Gemini CLI · v0.72.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0"
+  ],
+  [
+   0,
+   "2026-12-02",
+   "Modelle",
+   "An updated ChatGPT mobile experience",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=An%20updated%20ChatGPT%20mobile%20experience"
+  ],
+  [
+   0,
+   "2026-12-02",
+   "Sonstiges",
+   "Dots are now available on Plus in supported regions and on Pro in the EEA, UK, and Switzerland",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Dots%20are%20now%20available%20on%20Plus%20in%20supported%20regions%20and%20on%20Pro%20in%20the%20EEA%2C%20UK%2C%20and%20Switzerland"
+  ],
+  [
+   0,
+   "2026-12-02",
+   "Modelle",
+   "Sign in to websites with 1Password in ChatGPT Work and dots",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Sign%20in%20to%20websites%20with%201Password%20in%20ChatGPT%20Work%20and%20dots"
+  ],
+  [
+   0,
+   "2026-12-02",
+   "Modelle",
+   "Updated Salesforce workflows in ChatGPT (beta)",
+   "Originalmeldung von ChatGPT. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#:~:text=Updated%20Salesforce%20workflows%20in%20ChatGPT%20(beta)"
+  ],
+  [
+   1,
+   "2026-12-02",
+   "Sonstiges",
+   "Joint statement on transition to post-quantum cryptography",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  ],
+  [
+   1,
+   "2026-12-01",
+   "Entwicklung",
+   "Claude Code · v2.1.334",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+  ],
+  [
+   3,
+   "2026-12-01",
+   "Entwicklung",
+   "Mistral Vibe · v3.2.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.0"
+  ],
+  [
+   1,
+   "2026-11-30",
+   "Entwicklung",
+   "Claude Code · v2.1.333",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+  ],
+  [
+   1,
+   "2026-11-25",
+   "Entwicklung",
+   "Claude Code · v2.1.332",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"
+  ],
+  [
+   2,
+   "2026-11-24",
+   "Entwicklung",
+   "Gemini CLI · v0.71.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.0"
+  ],
+  [
+   2,
+   "2026-11-24",
+   "Entwicklung",
+   "Gemini CLI · v0.71.1",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.1"
+  ],
+  [
+   3,
+   "2026-11-24",
+   "Entwicklung",
+   "Mistral Vibe · v3.1.5",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.5"
+  ],
+  [
+   1,
+   "2026-11-23",
+   "Entwicklung",
+   "Claude Code · v2.1.331",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.331"
+  ],
+  [
+   1,
+   "2026-11-20",
+   "Entwicklung",
+   "Claude Code · v2.1.330",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.330"
+  ],
+  [
+   3,
+   "2026-11-20",
+   "Entwicklung",
+   "Mistral Vibe · v3.1.4",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.4"
+  ],
+  [
+   1,
+   "2026-11-20",
+   "Sonstiges",
+   "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/ipo-close"
+  ],
+  [
+   1,
+   "2026-11-19",
+   "Entwicklung",
+   "Claude Code · v2.1.328",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.328"
+  ],
+  [
+   1,
+   "2026-11-19",
+   "Entwicklung",
+   "Claude Code · v2.1.329",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.329"
+  ],
+  [
+   2,
+   "2026-11-19",
+   "Entwicklung",
+   "Gemini CLI · v0.69.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.69.0"
+  ],
+  [
+   2,
+   "2026-11-19",
+   "Entwicklung",
+   "Gemini CLI · v0.70.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.70.0"
+  ],
+  [
+   3,
+   "2026-11-18",
+   "Entwicklung",
+   "Mistral Vibe · v3.1.3",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.3"
+  ],
+  [
+   1,
+   "2026-11-18",
+   "Sonstiges",
+   "Anthropic prices initial public offering",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+  ],
+  [
+   1,
+   "2026-11-17",
+   "Entwicklung",
+   "Claude Code · v2.1.327",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.327"
+  ],
+  [
+   1,
+   "2026-11-16",
+   "Entwicklung",
+   "Claude Code · v2.1.326",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.326"
+  ],
+  [
+   1,
+   "2026-11-13",
+   "Entwicklung",
+   "Claude Code · v2.1.325",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.325"
+  ],
+  [
+   1,
+   "2026-11-12",
+   "Entwicklung",
+   "Claude Code · v2.1.323",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.323"
+  ],
+  [
+   1,
+   "2026-11-10",
+   "Entwicklung",
+   "Claude Code · v2.1.322",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.322"
+  ],
+  [
+   2,
+   "2026-11-10",
+   "Entwicklung",
+   "Gemini CLI · v0.68.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.68.0"
+  ],
+  [
+   3,
+   "2026-11-10",
+   "Entwicklung",
+   "Mistral Vibe · v3.1.2",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.2"
+  ],
+  [
+   1,
+   "2026-11-10",
+   "Sonstiges",
+   "Anthropic launches roadshow for proposed initial public offering",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/roadshow-launch"
+  ],
+  [
+   1,
+   "2026-11-09",
+   "Entwicklung",
+   "Claude Code · v2.1.321",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.321"
+  ],
+  [
+   3,
+   "2026-11-09",
+   "Entwicklung",
+   "Mistral Vibe · v3.1.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.1"
+  ],
+  [
+   1,
+   "2026-11-09",
+   "Modelle",
+   "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+  ],
+  [
+   1,
+   "2026-11-06",
+   "Entwicklung",
+   "Claude Code · v2.1.319",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.319"
+  ],
+  [
+   1,
+   "2026-11-04",
+   "Entwicklung",
+   "Claude Code · v2.1.318",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.318"
+  ],
+  [
+   2,
+   "2026-11-04",
+   "Entwicklung",
+   "Gemini CLI · v0.67.0",
+   "Stabile Version von Gemini CLI. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/google-gemini/gemini-cli/releases/tag/v0.67.0"
+  ],
+  [
+   3,
+   "2026-11-04",
+   "Entwicklung",
+   "Mistral Vibe · v3.1.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.0"
+  ],
+  [
+   1,
+   "2026-11-03",
+   "Entwicklung",
+   "Claude Code · v2.1.317",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.317"
+  ],
+  [
+   1,
+   "2026-10-31",
+   "Entwicklung",
+   "Claude Code · v2.1.316",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.316"
+  ],
+  [
+   1,
+   "2026-10-30",
+   "Entwicklung",
+   "Claude Code · v2.1.314",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.314"
+  ],
+  [
+   3,
+   "2026-10-30",
+   "Entwicklung",
+   "Mistral Vibe · v3.0.4",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.0.4"
+  ],
+  [
+   1,
+   "2026-10-28",
+   "Forschung",
+   "AI for Science expands to foundations and research institutions",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions"
+  ],
+  [
+   1,
+   "2026-10-27",
+   "Entwicklung",
+   "Claude Code · v2.1.312",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.312"
+  ],
+  [
+   1,
+   "2026-10-27",
+   "Modelle",
+   "Expanding our partnership with GSA to bring Claude to all levels of government",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/expanding-partnership-gsa"
+  ],
+  [
+   1,
+   "2026-10-27",
+   "Sonstiges",
+   "Partnerships",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/partnerships"
+  ],
+  [
+   1,
+   "2026-10-26",
+   "Entwicklung",
+   "Claude Code · v2.1.311",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.311"
+  ],
+  [
+   3,
+   "2026-10-26",
+   "Entwicklung",
+   "Mistral Vibe · v3.0.3",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.0.3"
+  ],
+  [
+   1,
+   "2026-10-26",
+   "Sonstiges",
+   "Anthropic files S-1 with the SEC for proposed initial public offering",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/s1-sec"
+  ],
+  [
+   1,
+   "2026-10-23",
+   "Entwicklung",
+   "Claude Code · v2.1.310",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.310"
+  ],
+  [
+   1,
+   "2026-10-22",
+   "Entwicklung",
+   "Claude Code · v2.1.308",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.308"
+  ],
+  [
+   1,
+   "2026-10-22",
+   "Entwicklung",
+   "Claude Code · v2.1.309",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.309"
+  ],
+  [
+   3,
+   "2026-10-22",
+   "Entwicklung",
+   "Mistral Vibe · v3.0.2",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.0.2"
+  ],
+  [
+   1,
+   "2026-10-22",
+   "Agents",
+   "Donating Agent Skills to the Agentic AI Foundation",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+  ],
+  [
+   1,
+   "2026-10-22",
+   "Forschung",
+   "Open call for guest investigators in the life sciences",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences"
+  ],
+  [
+   1,
+   "2026-10-21",
+   "Entwicklung",
+   "Claude Code · v2.1.306",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.306"
+  ],
+  [
+   1,
+   "2026-10-21",
+   "Entwicklung",
+   "Claude Code · v2.1.307",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.307"
+  ],
+  [
+   1,
+   "2026-10-21",
+   "Sonstiges",
+   "Physicist Christopher Stubbs joins Anthropic&#x27;s Long-Term Benefit Trust",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust"
+  ],
+  [
+   1,
+   "2026-10-20",
+   "Entwicklung",
+   "Claude Code · v2.1.305",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.305"
+  ],
+  [
+   3,
+   "2026-10-20",
+   "Entwicklung",
+   "Mistral Vibe · v3.0.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.0.1"
+  ],
+  [
+   1,
+   "2026-10-19",
+   "Entwicklung",
+   "Claude Code · v2.1.304",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.304"
+  ],
+  [
+   3,
+   "2026-10-19",
+   "Entwicklung",
+   "Mistral Vibe · v3.0.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v3.0.0"
+  ],
+  [
+   1,
+   "2026-10-18",
+   "Entwicklung",
+   "Claude Code · v2.1.303",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.303"
+  ],
+  [
+   1,
+   "2026-10-18",
+   "Sonstiges",
+   "Investing in the public benefit",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/public-benefit-fund"
+  ],
+  [
+   1,
+   "2026-10-16",
+   "Entwicklung",
+   "Claude Code · v2.1.302",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.302"
+  ],
+  [
+   1,
+   "2026-10-15",
+   "Entwicklung",
+   "Claude Code · v2.1.301",
+   "Stabile Version von Claude Code. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/anthropics/claude-code/releases/tag/v2.1.301"
+  ],
+  [
+   1,
+   "2026-10-15",
+   "Sonstiges",
+   "An update on independent evaluators",
+   "Originalmeldung von Anthropic. Öffne die Quelle für den vollständigen Beitrag.",
+   "",
+   "https://www.anthropic.com/news/an-update-on-independent-evaluators"
+  ],
+  [
+   3,
+   "2026-10-09",
+   "Entwicklung",
+   "Mistral Vibe · v2.26.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.26.1"
+  ],
+  [
+   3,
+   "2026-10-06",
+   "Entwicklung",
+   "Mistral Vibe · v2.26.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.26.0"
+  ],
+  [
+   3,
+   "2026-09-23",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.8",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.8"
+  ],
+  [
+   3,
+   "2026-09-22",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.7",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.7"
+  ],
+  [
+   3,
+   "2026-09-18",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.5",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.5"
+  ],
+  [
+   3,
+   "2026-09-12",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.4",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.4"
+  ],
+  [
+   3,
+   "2026-09-11",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.3",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.3"
+  ],
+  [
+   3,
+   "2026-09-10",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.2",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.2"
+  ],
+  [
+   3,
+   "2026-09-09",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.1"
+  ],
+  [
+   3,
+   "2026-09-04",
+   "Entwicklung",
+   "Mistral Vibe · v2.25.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.0"
+  ],
+  [
+   3,
+   "2026-08-27",
+   "Entwicklung",
+   "Mistral Vibe · v2.24.5",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.5"
+  ],
+  [
+   3,
+   "2026-08-26",
+   "Entwicklung",
+   "Mistral Vibe · v2.24.4",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.4"
+  ],
+  [
+   3,
+   "2026-08-20",
+   "Entwicklung",
+   "Mistral Vibe · v2.24.3",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.3"
+  ],
+  [
+   3,
+   "2026-08-18",
+   "Entwicklung",
+   "Mistral Vibe · v2.24.2",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.2"
+  ],
+  [
+   3,
+   "2026-08-11",
+   "Entwicklung",
+   "Mistral Vibe · v2.24.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.1"
+  ],
+  [
+   3,
+   "2026-08-05",
+   "Entwicklung",
+   "Mistral Vibe · v2.24.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.0"
+  ],
+  [
+   3,
+   "2026-08-03",
+   "Entwicklung",
+   "Mistral Vibe · v2.23.3",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.3"
+  ],
+  [
+   3,
+   "2026-07-30",
+   "Entwicklung",
+   "Mistral Vibe · v2.23.2",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.2"
+  ],
+  [
+   3,
+   "2026-07-28",
+   "Entwicklung",
+   "Mistral Vibe · v2.23.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.0"
+  ],
+  [
+   3,
+   "2026-07-28",
+   "Entwicklung",
+   "Mistral Vibe · v2.23.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.1"
+  ],
+  [
+   3,
+   "2026-07-21",
+   "Entwicklung",
+   "Mistral Vibe · v2.22.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.22.0"
+  ],
+  [
+   3,
+   "2026-07-17",
+   "Entwicklung",
+   "Mistral Vibe · v2.21.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.21.0"
+  ],
+  [
+   3,
+   "2026-07-15",
+   "Entwicklung",
+   "Mistral Vibe · v2.20.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.20.0"
+  ],
+  [
+   3,
+   "2026-07-09",
+   "Entwicklung",
+   "Mistral Vibe · v2.19.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.19.1"
+  ],
+  [
+   3,
+   "2026-07-03",
+   "Entwicklung",
+   "Mistral Vibe · v2.19.0",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.19.0"
+  ],
+  [
+   3,
+   "2026-07-01",
+   "Entwicklung",
+   "Mistral Vibe · v2.18.4",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.4"
+  ],
+  [
+   3,
+   "2026-06-30",
+   "Entwicklung",
+   "Mistral Vibe · v2.18.3",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.3"
+  ],
+  [
+   3,
+   "2026-06-29",
+   "Entwicklung",
+   "Mistral Vibe · v2.18.1",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.1"
+  ],
+  [
+   3,
+   "2026-06-29",
+   "Entwicklung",
+   "Mistral Vibe · v2.18.2",
+   "Stabile Version von Mistral Vibe. Die Änderungen stehen in den verlinkten Versionshinweisen.",
+   "",
+   "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.2"
+  ]
+ ]
+}
