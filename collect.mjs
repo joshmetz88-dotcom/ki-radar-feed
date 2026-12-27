@@ -2,12 +2,14 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 const documentation=["https://openai.com/business/plugins/canva/","https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt","https://openai.com/business/plugins/notion/","https://openai.com/business/plugins/google-drive/","https://openai.com/business/plugins/slack/","https://openai.com/business/plugins/microsoft-outlook-calendar/","https://openai.com/business/plugins/figma/","https://openai.com/business/plugins/gmail/","https://openai.com/business/plugins/dropbox/","https://openai.com/business/plugins/microsoft-teams/","https://openai.com/business/plugins/asana/","https://openai.com/business/plugins/linear/","https://openai.com/business/plugins/box/","https://openai.com/business/plugins/adobe/","https://help.openai.com/en/articles/20001530-getting-started-with-your-dot","https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt","https://support.claude.com/de/articles/13345190-erste-schritte-mit-claude-cowork","https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/","https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started","https://help.make.com/create-your-first-ai-agent","https://docs.replit.com/features/agent/overview","https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions","https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents","https://help.zapier.com/hc/en-us/articles/24393442652557-Build-an-agent-in-Zapier-Agents","https://learn.chatgpt.com/docs/developer-commands?surface=app","https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt","https://artificialanalysis.ai/methodology/intelligence-benchmarking","https://artificialanalysis.ai/models/gpt-6-3-astra","https://artificialanalysis.ai/models/claude-opus-5-6","https://artificialanalysis.ai/models/gemini-4-neon","https://artificialanalysis.ai/models/claude-sonnet-5-6","https://artificialanalysis.ai/models/gpt-6-2-sol","https://artificialanalysis.ai/models/gpt-6-luna","https://artificialanalysis.ai/models/gpt-6-1-terra","https://artificialanalysis.ai/models/grok-4-7","https://artificialanalysis.ai/models/claude-haiku-5-5","https://artificialanalysis.ai/models/gemini-4-carbon","https://artificialanalysis.ai/models/mistral-5-0-flash","https://artificialanalysis.ai/models/deepseek-v4-1-flash","https://help.openai.com/en/articles/20001256-plugins-in-chatgpt","https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers","https://developers.google.com/machine-learning/crash-course/llm/transformers","https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent","https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them","https://openai.com/index/why-language-models-hallucinate/","https://www.anthropic.com/engineering/building-effective-agents","https://arxiv.org/abs/2311.02462","https://help.openai.com/en/articles/11487775-apps-in-chatgpt","https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt","https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt","https://docs.ollama.com/quickstart","https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Generative_KI-Modelle.pdf?__blob=publicationFile&v=7","https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu","https://doi.org/10.1093/mind/LIX.236.433","https://ai.dartmouth.edu/founding-and-future-ai","https://www.ibm.com/history/deep-blue","https://papers.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html","https://deepmind.google/research/breakthroughs/alphago/","https://arxiv.org/abs/1706.03762","https://openai.com/index/chatgpt/","https://openai.com/index/introducing-chatgpt-agent/","https://openai.com/index/meet-skydive/","https://www.adobe.com/de/products/firefly/plans.html","https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq","https://chatgpt.com/pricing/","https://runwayml.com/pricing","https://elevenlabs.io/pricing","https://github.com/OHF-Voice/piper1-gpl","https://azure.microsoft.com/en-us/pricing/details/speech/","https://github.com/features/copilot/plans","https://code.visualstudio.com/","https://www.perplexity.ai/hub","https://www.zotero.org/","https://elicit.com/pricing","https://www.semanticscholar.org/faq","https://gamma.app/pricing","https://www.libreoffice.org/discover/impress/","https://www.canva.com/de_de/praesentationen/","https://www.descript.com/pricing","https://www.audacityteam.org/","https://suno.com/pricing","https://plugins.audacityteam.org/ai-plugins/ai-plugins","https://www.make.com/en/pricing","https://docs.n8n.io/hosting/community-edition-features/","https://help.openai.com/en/articles/9125172-the-chatgpt-home-page","https://help.openai.com/de-de/articles/7730893-data-controls-in-chatgpt","https://help.openai.com/de-de/articles/20001708-analyze-uploaded-videos-with-video-understanding","https://epoch.ai/benchmarks/use-this-data","https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows","https://help.openai.com/en/articles/6825453-chatgpt-release-notes","https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex","https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects","https://support.claude.com/en/articles/10684626-enable-and-use-web-search","https://support.google.com/gemini/answer/15719111?hl=de","https://support.google.com/gemini/answer/17094296?hl=de","https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/","https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/","https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/","https://www.anthropic.com/news/updating-claudes-constitution","https://www.anthropic.com/claude-fable-and-mythos-5-2","https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation","https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/","https://blog.google/intl/de-de/produkte/suchen-entdecken/skills-starten-in-gemini/","https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/","https://www.anthropic.com/institute/econ-scenarios","https://mistral.ai/news/mistral-5/","https://api-docs.deepseek.com/updates/","https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office","https://github.com/openai/codex/releases/tag/rust-v0.180.0","https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.9","https://github.com/anthropics/claude-code/releases/tag/v2.1.357","https://www.perplexity.ai/changelog/multiplayer-teammates-gpt-6-3-astra-and-security-teammates","https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension","https://www.perplexity.ai/changelog/teammates-fully-local-computer-on-mac-and-voice-mode","https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls","https://www.perplexity.ai/changelog/automations-inline-visualizations-and-gpt-6-1-sol","https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace","https://help.openai.com/en/articles/20001743-analyze-uploaded-audio-with-audio-understanding","https://openai.com/de-DE/business/plugins/presentations/","https://openai.com/business/plugins/spreadsheets/","https://agentskills.io/what-are-skills","https://www.ibm.com/think/topics/artificial-superintelligence"]
 // Public metadata only. Never execute code from a feed, archive or deployment.
-function firstSentence(body){
+function firstSentence(body,wholeBullet=false){
  const cleanText=body.slice(0,1900).replace(/[\x60*#]/g,'').replace(/\s+/g,' ').trim()
- const parts=cleanText.split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0,5)
+ // Keep qualifications such as "Experimental. Off by default." with the change.
+ const parts=wholeBullet?[cleanText]:cleanText.split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0,5)
  for(let part of parts){
-  const s=part.replace(/^[-•\s]+/,'').replace(/\s+by @.*$/,'').trim()
-  if(!s||s.length<22||s.length>240||s.split(' ').length>36||/https?:|@|[<>{}]|^\W|^subscribe|^learn more|^read more|^follow us|^watch now|^sign up|^click here|^this video|^new video|^published by|^welcome to|^a new version|^Eine neue Version|\brm\s+-/i.test(s))continue
+  const s=wholeBullet?part:part.replace(/^[-•\s]+/,'').replace(/\s+by @.*$/,'').trim()
+  if(/^\W/.test(s)&&!(wholeBullet&&/^(?:\/|--)[a-z]/i.test(s)))continue
+  if(!s||s.length<22||s.length>240||s.split(' ').length>36||/https?:|@|[<>{}]|^subscribe|^learn more|^read more|^follow us|^watch now|^sign up|^click here|^this video|^new video|^published by|^welcome to|^a new version|^Eine neue Version|\brm\s+-/i.test(s))continue
   return s
  }
  return ''
@@ -38,7 +40,27 @@ function signature(d){
  return h.length<14?d[6]:[d[0],d[1],h].join('|')
 }
 function collectorTests(){
+ const notes=releaseCandidates([
+   '## Added','- Changelog for a preview build','* chore(release): bump version to nightly',
+   '- fix(patch): cherry-pick ab12345 to release/v1','- /release-notes searches all versions. (#12)',
+   '* fix(cli): Restore the last active session by @dev in https://github.com/x/y/pull/42',
+   '- Restore the last active session','~~~','Do not translate this code block.','~~~',
+   '## New contributors','Thanks to everyone who contributed.'
+ ].join('\n'))
+ const german=new Map([[notes[0],'Der Befehl /release-notes durchsucht alle Versionen.'],[notes[1],'Die letzte aktive Sitzung wird wiederhergestellt.']])
  const assertions=[
+   notes.length===2&&notes[0]==='/release-notes searches all versions.',
+   notes[1]==='Restore the last active session',
+   releaseSummary(notes,german)===[...german.values()].join(' '),
+   releaseSummary(notes,new Map([[notes[0],'Ein anderer Befehl /neu durchsucht alle Versionen.'],[notes[1],german.get(notes[1])]]))===german.get(notes[1]),
+   !releaseSummary(notes,new Map([[notes[0],notes[0]]])),
+   !releaseCandidates('**Full Changelog**: https://github.com/x/y\n- See https://example.com for details.').length,
+   releaseCandidates('- /skills finds available tools. Experimental, off by default.')[0]?.endsWith('off by default.'),
+   releaseCandidates('- --worktree opens a new directory.')[0]?.startsWith('--worktree '),
+   !releaseCandidates('### Added\n- No change.\n- <div>Untrusted markup goes here</div>').length,
+   !usableRelease('Änderungsprotokoll für v0.68.0-preview'),
+   !usableRelease('Fix(Patch): Kirsche-Pick einer Änderung'),
+   usableRelease('Mit /release-notes kannst du alle Versionshinweise durchsuchen.'),
    detectMarkets('Movie search is rolling out gradually in the United States on Free and when you are not signed in.').US===1,
    detectMarkets('Live event search is rolling out gradually in the United States for paid users, excluding Teams and Business.').US===1,
    detectMarkets('Now available outside the European Economic Area.').EU===-1,
@@ -209,12 +231,78 @@ function parsePrices(obj){
   }
   return [...found.values()].slice(0,400)
 }
-function releaseRecord(json,i){
+// Read release notes as text. Never send code blocks, attribution or release
+// automation to the translator. Try several entries even after a valid first one.
+function releaseCandidates(body){
+ const choices=new Set()
+ let fence='',skipSection=false
+ const lines=body.slice(0,16000).split(/\r?\n/)
+ if(body.length>16000)lines.pop() // never translate a cut-off sentence
+ for(const raw of lines){
+   let s=raw.trim()
+   const marker=s.match(/^(?:\x60{3,}|~{3,})/)?.[0]
+   if(marker){
+     if(!fence)fence=marker
+     else if(s.startsWith(fence))fence=''
+     continue
+   }
+   if(!s||fence||s.length>1000||/^[ \t]{4}/.test(raw))continue
+   if(/^#{1,6}\s/.test(s)){
+     skipSection=/^#+\s*(?:new contributors|contributors|credits|thanks|full changelog|checksums|installation)\b/i.test(s)
+     continue
+   }
+   if(skipSection||/^!\[/.test(s))continue
+   if(s.includes('/*'))continue // stripping Markdown would change a file glob
+   s=s.replace(/^(?:[-*+•]|\d+[.)])\s+/,'')
+     .replace(/\x60@\x60-mentioning\b/g,'using the at sign to mention').replace(/\x60@\x60/g,'the at sign')
+     .replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*\x60]/g,'')
+     .replace(/\s+by @.*$/i,'').replace(/\s*\(\s*#\d+(?:,\s*#\d+)*\s*\)\s*$/,'').trim()
+   if(/^(?:chore|test|ci|build|docs|style|refactor)(?:\([^)]*\))?!?:/i.test(s))continue
+   if(/^(?:(?:full )?changelog\b|(?:version )?bump\b|new contributors|release notes for|what.s (?:new|changed)|merge pull request)|\bcherry[- ]pick\b/i.test(s))continue
+   s=s.replace(/^(?:fix|feat|perf)(?:\([^)]*\))?!?:\s*/i,'')
+   const line=firstSentence(s,true)
+   if(!line||/^(?:experimental,? (?:off|disabled) by default|see (?:the )?changelog|full details)\b/i.test(line))continue
+   choices.add(line)
+   if(choices.size===3)break
+ }
+ return [...choices]
+}
+// Keep the same exclusions as the dashboard, including old, unusable translations.
+function usableRelease(text){
+ return typeof text==='string'&&text.trim().length>20&&text.length<=300&&
+   !/Kirsche.Pick|Änderungsprotokoll für|Experimentell, standardmäßig|&x27;|^Fix\(Patch\)|^Added |\brm\s+-|https?:|@[\w-]+|[<>\x00-\x1f]|(.{10,})\1\1/i.test(text)
+}
+function releaseSummary(choices,translations){
+ const parts=[]
+ const commands=s=>s.match(/(?<!\S)(?:\/|--)[\w-]+/g)?.sort().join(' ')||''
+ for(const source of choices){
+   const text=translations.get(source)?.trim()
+   if(!usableRelease(text)||text.toLowerCase()===source.toLowerCase())continue
+   if(commands(source)!==commands(text))continue
+   const sentence=/[.!?]$/.test(text)?text:text+'.'
+   if(!parts.includes(sentence)&&[...parts,sentence].join(' ').length<=300)parts.push(sentence)
+   if(parts.length===2)break
+ }
+ return parts.join(' ')
+}
+// Some patch releases only reference a commit. Resolve its subject exclusively
+// in the same allowlisted repository. This optional lookup cannot fail the feed.
+async function patchCandidates(repo,sha){
+ try{
+   const r=await fetch('https://api.github.com/repos/'+repo+'/commits/'+sha,{redirect:'error',signal:AbortSignal.timeout(6000)})
+   if(!r.ok)return []
+   const c=await r.json()
+   if(c.sha?.startsWith(sha))return releaseCandidates(c.commit.message.split('\n')[0])
+ }catch{}
+ return []
+}
+function releaseRecord(json,i,lead=()=>{}){
   if(!json||json.draft||json.prerelease||!repos[i]||!json.tag_name||!json.html_url?.startsWith('https://github.com/'+repos[i]+'/releases/tag/'))return []
   const tag=String(json.tag_name).replace(/^rust-/,'').slice(0,80)
-  const summary=String(json.body||'').slice(0,5000).replace(/!\[.*?\]\(.*?\)/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#')&&!x.startsWith('<')&&!x.startsWith('http')).slice(0,3).join(' · ').replace(/[*#\x60]/g,'').replace(/^[-\s]+/,'').slice(0,410)
-  let d=[i,String(json.published_at||'').slice(0,10),'Entwicklung',products[i]+' · '+tag,summary||'Eine neue Version wurde veröffentlicht. Details stehen in den Versionshinweisen.','',json.html_url]
-  return safe(d)?[d]:[]
+  const d=[i,String(json.published_at||'').slice(0,10),'Entwicklung',products[i]+' · '+tag,'Stabile Version von '+products[i]+'. Die Änderungen stehen in den verlinkten Versionshinweisen.','',json.html_url]
+  if(!safe(d))return []
+  lead(d,String(json.body||''))
+  return [d]
 }
 // Production entry point. The build inlines the UI and src/feeds.js.
 function clean(s=''){
@@ -305,12 +393,69 @@ const tests=collectorTests()
 const linksCheck=process.env.GITHUB_ACTIONS==='true'?inspectLinks(old.rows,old.health?.links,now):null
 const siteCheck=checkDashboard(),benchmarkCheck=readBenchmark(old.benchmark,now)
 const facts=new Map((old.briefs||[]).map(b=>[b[0],b]))
-const leads=new Map()
+// One-time import for the original archive, including releases older than the
+// retrieval window. Keep any usable brief already stored for the same URL.
+const reviewedReleases={
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.6": "Mit /scratchpad lassen sich die Notizen des Agenten ohne weiteren Modellaufruf lesen. Während der Arbeit eingereihte Nachrichten verarbeitet Vibe nun einzeln.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1": "Beim Kopieren von Erweiterungen überspringt Gemini CLI Dateien, die es selbst verwaltet. Außerdem erfasst es den Inhalt von Verzeichnissen über Signaturen.",
+  "https://github.com/openai/codex/releases/tag/rust-v0.179.0": "Mit Strg+X und anschließend der Taste „o“ blendest du beide Seitenleisten aus, ohne den Entwurf zu verlieren. Cloud-Aufgaben lassen sich in der Agentenübersicht anheften.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0": "Unter Windows setzt Gemini CLI den Pfad zum Startbefehl der Entwicklungsumgebung in Anführungszeichen. So bleiben Pfade mit Leerzeichen zusammen.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1": "Die Websuche hat jetzt ein Zeitlimit. Brichst du die Suche ab, startet Gemini CLI keine weiteren Versuche.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0": "Beim Fortsetzen öffnet Gemini CLI die zuletzt genutzte Sitzung. Bisher war entscheidend, welche Sitzung zuletzt gestartet wurde.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.0": "Über /hooks kannst du automatische Aktionen einer Sitzung direkt in Vibe anzeigen und bearbeiten. Bei abgebrochenen Teilaufgaben zeigt der Chat den Grund an.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.0": "Gemini CLI liest PowerShell-Befehle asynchron ein, damit die Fortschrittsanzeige währenddessen weiterläuft.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.1": "Der A2A-Server prüft bei Anfragen das Zugriffstoken und die übermittelten Eingaben.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.4": "Mit /mcp lassen sich Werkzeuge einer Quelle nach Name und Beschreibung filtern. Links in den Versionshinweisen sind jetzt anklickbar.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.70.0": "In der Sitzungsvorschau bleiben Sonderzeichen in Eingaben erhalten. Reste von Steuerzeichen für die Terminaldarstellung werden entfernt.",
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.323": "Im experimentellen Code Mode kann Claude seine Werkzeuge über selbst geschriebenes JavaScript aufrufen. Der Modus muss ausdrücklich aktiviert werden.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.68.0": "Nach einer Änderung der Terminalbreite zeichnet Gemini CLI nur einen begrenzten Teil des Verlaufs neu. Beim Kürzen von Text bleiben zusammengehörige Zeichenpaare erhalten.",
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.319": "Wenn ein MCP-Server einen Werkzeugaufruf als Aufgabe ausführt, lässt Claude Code ihn im Hintergrund laufen. Das Ergebnis erhält Claude nach Abschluss.",
+  "https://github.com/google-gemini/gemini-cli/releases/tag/v0.67.0": "Gemini CLI verhindert, dass Agenten doppelt geladen werden, wenn das persönliche Benutzerverzeichnis zugleich das Arbeitsverzeichnis ist.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.0": "Der Befehl /context zeigt, wie viel Platz etwa der Gesprächsverlauf, Werkzeuge und Skills im Kontextfenster belegen und wie viel noch frei ist.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v3.0.4": "Mit /release-notes oder /whatsnew kannst du die Änderungen aller Vibe-Versionen in einer Vollbildansicht durchsuchen.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.0": "Mit /skills lassen sich die Skills der aktuellen Sitzung durchsuchen und filtern. Die Funktion ist experimentell und zunächst deaktiviert.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.5": "Die Suche nach MCP-Servern und Konnektoren findet auch ungefähre Treffer. Vibe lädt beim Start einige Komponenten erst dann, wenn sie gebraucht werden.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.4": "Nachrichten in der Warteschlange kannst du vor dem Absenden auswählen und bearbeiten. Ein Sprachmodell erzeugt Titel für Sitzungen und das Terminal.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.3": "Du kannst Kurzbefehle und die Auswahl für Einstellungen auch dann verwenden, wenn der Agent gerade arbeitet oder ein Befehl läuft.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.2": "Bei der Sitzungsauswahl siehst du vor dem Öffnen eine Live-Vorschau. Start und Wiederaufnahme von Sitzungen wurden beschleunigt.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.1": "Vibe schlägt Skills auch mitten in einer Eingabe vor. Nach dem Verdichten des Gesprächs bleibt der bisherige Verlauf erhalten.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.0": "In der Modellauswahl folgt die Einstellung „Default“ dem jeweils empfohlenen Modell, ohne dich auf eine bestimmte Modellvariante festzulegen.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.3": "Mit /retry kannst du eine unterbrochene Antwort erneut anfordern. Bei /rewind wählst du, ob du im selben Gespräch zurückgehst oder einen neuen Zweig anlegst.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.2": "Der integrierte Skill-Creator führt durch das Erstellen, Ändern und Löschen eigener Skills. Über /config kannst du die Einstellungen durchsuchen.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.0": "Mit vibe mcp add und vibe mcp remove verwaltest du entfernte MCP-Server direkt im Terminal, ohne die Konfigurationsdatei zu bearbeiten.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.23.1": "Vibe behebt einen Absturz, der beim Erwähnen einer Datei im Eingabefeld die laufende Anfrage abbrach.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.22.0": "Über Programme mit ACP-Unterstützung kannst du Änderungen des Agenten prüfen, annehmen oder rückgängig machen. Die Ansicht aktualisiert sich dabei automatisch.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.21.0": "Die Konfiguration automatischer Aktionen über hooks.toml gilt jetzt als stabil. Bestehende Konfigurationen müssen die neuen Ereignisnamen verwenden, etwa pre_tool statt before_tool.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.20.0": "Bei leerem Eingabefeld springst du mit zweimal Esc zurück. Rückfragen des Agenten lassen sich auch per Maus oder mit Freitext beantworten.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.19.1": "Mit der Option --disabled-tools kannst du einzelne Werkzeuge für einen Durchlauf abschalten. Die MCP-Übersicht aktualisiert sich im Hintergrund.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.19.0": "Mit der Option --worktree kannst du eine eigene Git-Arbeitskopie anlegen oder wiederverwenden und Vibe direkt darin starten.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.4": "Die Änderungsansicht zeigt ganze Zeilen. Beim Fortsetzen einer Sitzung mit --continue berücksichtigt Vibe den tatsächlich aufgelösten Pfad des Arbeitsverzeichnisses.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.3": "In Auswahllisten kannst du mit den Tasten „j“ und „k“ navigieren. Auf Wunsch fragt Vibe vor dem Beenden nach einer Bestätigung.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.1": "Mit /mcp add kannst du MCP-Server hinzufügen, die OAuth zur Anmeldung nutzen. Vibe erkennt auch exit und quit als Befehle zum Beenden.",
+  "https://github.com/mistralai/mistral-vibe/releases/tag/v2.18.2": "Die Oberfläche zeigt behebbare Werkzeugfehler dezenter an. Außerdem wurde ein Absturz bei Werkzeugausgaben mit eckigen Klammern behoben."
+}
+for(const [url,text] of Object.entries(reviewedReleases)){
+ if(all.has(url)&&!usableRelease(facts.get(url)?.[1])&&usableRelease(text))facts.set(url,[url,text,{}])
+}
+const firstImportDate='2026-09-01'
+const leads=new Map(),patches=[]
+function readRelease(d,body){
+ const url=d[6]
+ if(d[1]<firstImportDate&&!all.has(url))return
+ if(usableRelease(facts.get(url)?.[1]))return
+ const choices=releaseCandidates(body)
+ if(choices.length)leads.set(url,choices)
+ else{
+   const sha=body.slice(0,2000).match(/\bfix\(patch\): cherry-pick ([0-9a-f]{7,40})\b/i)?.[1]
+   if(sha&&patches.length<3)patches.push([url,repos[d[0]],sha.toLowerCase()])
+ }
+}
 function readLead(d,body){
- const markets=d[2]==='YouTube'||d[6].includes('github.com/')?{}:detectMarkets(d[3]+'. '+body)
+ const markets=d[2]==='YouTube'?{}:detectMarkets(d[3]+'. '+body)
  const lead=firstSentence(body)
- if(lead&&lead!==d[3])leads.set(d[6],lead)
- facts.set(d[6],[d[6],facts.get(d[6])?.[1]||'',markets])
+ const saved=facts.get(d[6])?.[1]||''
+ if(!saved&&lead&&lead!==d[3])leads.set(d[6],[lead])
+ facts.set(d[6],[d[6],saved,markets])
 }
 const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
  try{
@@ -325,12 +470,10 @@ const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
      console.log(name,prices.length)
      return prices.length
    }
-   const rows=i<4?(await response.json()).flatMap(item=>releaseRecord(item,i)):parse(await response.text(),i,readLead)
+   const rows=i<4?(await response.json()).flatMap(item=>releaseRecord(item,i,readRelease)):parse(await response.text(),i,readLead)
    if(!rows.length)throw Error('No matching items')
    for(const d of rows){
-     if(!safe(d)||!isArticle(d)||d[1]<'2026-09-01')continue
-     if(i<4)readLead(d,d[4].split(' · ')[0])
-     if(i<4)d[4]='Stabile Version von '+products[i]+'. Die Änderungen stehen in den verlinkten Versionshinweisen.'
+     if(!safe(d)||!isArticle(d)||d[1]<firstImportDate)continue
      if(d[2]==='Sonstiges'&&/\bAPI\b|\bSDK\b/i.test(d[3]))d[2]='Entwicklung'
      if(d[2]==='Sonstiges'&&/deepseek|sonnet|inference|context window/i.test(d[3]))d[2]='Modelle'
      all.set(d[6],d)
@@ -341,6 +484,10 @@ const results=await Promise.all(sourcesList.map(async ([name,url],i)=>{
  }catch(e){console.warn(name,e.message);return 0}
 }))
 if(!results.some(Boolean))throw Error('No valid feeds. Previous archive unchanged.')
+await Promise.all(patches.map(async([url,repo,sha])=>{
+ const choices=await patchCandidates(repo,sha)
+ if(choices.length)leads.set(url,choices)
+}))
 const unique=new Map()
 for(const d of all.values())if(!unique.has(signature(d)))unique.set(signature(d),d)
 const rows=[...unique.values()].sort((a,b)=>b[1].localeCompare(a[1])||a[6].localeCompare(b[6]))
@@ -463,8 +610,10 @@ const checkedTitles={
 const oldDe=new Map((old.de||[]).filter(pair=>Array.isArray(pair)&&pair.length===2))
 for(const [title,de] of Object.entries(checkedTitles))oldDe.set(title,de)
 const titles=[...new Set(rows.filter(d=>!d[6].startsWith('https://github.com/')).map(d=>d[3]))]
-const summaries=rows.filter(d=>leads.has(d[6])&&!facts.get(d[6])?.[1]).sort((a,b)=>Number(a[6].includes('github.com'))-Number(b[6].includes('github.com')))
-const todo=[...new Set([...titles.filter(t=>!oldDe.has(t)),...summaries.map(d=>leads.get(d[6]))])].slice(0,88)
+const summaries=rows.filter(d=>leads.has(d[6])).sort((a,b)=>Number(a[6].includes('github.com'))-Number(b[6].includes('github.com')))
+// Give each item a first pass before filling the remaining budget with alternatives.
+const excerpts=[0,1,2].flatMap(i=>summaries.map(d=>leads.get(d[6])[i]).filter(Boolean))
+const todo=[...new Set([...titles.filter(t=>!oldDe.has(t)),...excerpts])].slice(0,88)
 if(process.env.GITHUB_ACTIONS==='true'&&todo.length){
  try{
    const output=execFileSync('docker',['run','--rm','-i','--cap-drop=ALL','--security-opt=no-new-privileges',
@@ -486,9 +635,15 @@ if(process.env.GITHUB_ACTIONS==='true'&&todo.length){
  }catch{console.warn('Translation unavailable. Keeping original headlines.')}
 }
 const de=titles.filter(t=>oldDe.has(t)).map(t=>[t,oldDe.get(t)])
-for(const [url,lead] of leads){
- const result=oldDe.get(lead)
- if(result&&result!==lead)facts.get(url)[1]=result
+for(const d of summaries){
+ const url=d[6],choices=leads.get(url)
+ if(url.startsWith('https://github.com/')){
+   const text=releaseSummary(choices,oldDe)
+   if(text)facts.set(url,[url,text,{}])
+ }else{
+   const result=oldDe.get(choices[0])
+   if(result&&result!==choices[0])facts.get(url)[1]=result
+ }
 }
 const briefs=rows.map(d=>facts.get(d[6])).filter(b=>b&&(b[1]||Object.keys(b[2]).length))
 const health={tests,site:await siteCheck,links:await linksCheck,missing:results.flatMap((n,i)=>n?[]:[i])}
