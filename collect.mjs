@@ -48,7 +48,12 @@ function collectorTests(){
    '## New contributors','Thanks to everyone who contributed.'
  ].join('\n'))
  const german=new Map([[notes[0],'Der Befehl /release-notes durchsucht alle Versionen.'],[notes[1],'Die letzte aktive Sitzung wird wiederhergestellt.']])
+ const setting='Added CLAUDE_CODE_RETRY_WATCHDOG for automatic retries.'
+ const option='The sandbox.allowNewRepositories setting enables new repositories.'
  const assertions=[
+   !releaseSummary([setting],new Map([[setting,'Der Schalter CLUDE_CODE_RETRY_WATCHDOG steuert Wiederholungen.']])),
+   !releaseSummary([option],new Map([[option,'Die Einstellung sandbox.neueRepos erlaubt neue Repositorys.']])),
+   !!releaseSummary([option],new Map([[option,'Die Einstellung sandbox.allowNewRepositories erlaubt neue Repositorys.']])),
    notes.length===2&&notes[0]==='/release-notes searches all versions.',
    notes[1]==='Restore the last active session',
    releaseSummary(notes,german)===[...german.values()].join(' '),
@@ -274,11 +279,12 @@ function usableRelease(text){
 }
 function releaseSummary(choices,translations){
  const parts=[]
- const commands=s=>s.match(/(?<!\S)(?:\/|--)[\w-]+/g)?.sort().join(' ')||''
+ // Reject translations that rename commands, environment variables or dotted settings.
+ const identifiers=s=>s.match(/(?<![\w./-])(?:\/|--)[a-zA-Z][\w-]*|\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b|\b[a-zA-Z]\w*\.[a-zA-Z]\w*\b/g)?.sort().join(' ')||''
  for(const source of choices){
    const text=translations.get(source)?.trim()
    if(!usableRelease(text)||text.toLowerCase()===source.toLowerCase())continue
-   if(commands(source)!==commands(text))continue
+   if(identifiers(source)!==identifiers(text))continue
    const sentence=/[.!?]$/.test(text)?text:text+'.'
    if(!parts.includes(sentence)&&[...parts,sentence].join(' ').length<=300)parts.push(sentence)
    if(parts.length===2)break
